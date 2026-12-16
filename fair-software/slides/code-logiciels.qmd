@@ -1,0 +1,810 @@
+---
+title: "FAIR codes et logiciels"
+from: markdown+emoji
+image: images/fair-code.png
+subtitle: "Formation pour la gestion des codes et logiciels dans la recherche" 
+author:      
+  - name: "Jean-Paul Calbimonte"
+    orcid: 0000-0002-0364-6945
+    affiliations: 
+      - name: HES-SO University of Applied Sciences and Arts Western Switzerland
+        city: Geneva
+        url: https://hes-so.ch
+    institute:
+    - name: HES-SO University of Applied Sciences and Arts Western Switzerland
+      city: Geneva
+      url: https://hes-so.ch
+license: "CC BY"
+funding: swissuniversities
+abstract: >
+  Cette formation est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pache, E et Delamadeleine, C. HES-SO. 2025. 
+categories: 
+  - Formation
+format: 
+#  pdf: default
+#  html: 
+#    output-file: document.html
+#    theme: cosmo
+#    css: [assets/webex.css]
+#    include-after-body: [assets/webex.js]
+  revealjs: 
+    logo: images/hes-so-white.png
+    width: 1200
+    height: 900
+    theme: [dracula,assets/styles.scss]
+    embed-resources: true
+    menu: true
+    pdf: true
+    navigation-mode: linear 
+    controls: true    
+    #smaller: true
+    auto-stretch: false    
+    progress: true
+    slide-number: true
+    footer: "HES-SO University of Applied Sciences and Arts Western Switzerland"
+    css: [assets/webex.css]
+    include-after-body: [assets/webex.js]
+    min-scale: 0.5
+    max-scale: 1
+    show-notes: false
+    link-external-icon: false
+    link-external-newwindow: true
+    title-slide-attributes: 
+      data-background-size: 25%
+      data-background-image: images/hes-so-white.png
+      data-background-position: 50% 2%
+bibliography: references.bib 
+csl: assets/nature.csl
+include-in-header: assets/init.html
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+library(webexercises)
+```
+
+```{r, echo = FALSE, results='asis'}
+# Uncomment to change widget colours:
+#style_widgets(incorrect = "goldenrod", correct = "purple", highlight = "firebrick")
+```
+
+
+## Introduction
+
+Cette formation vise à introduire les concepts et principes fondamentales pour la gestion des *logiciels de recherche*, avec un focus sur la reproductibilité et l'ouverture de ces artefacts.
+
+::: aside
+Le matériel est basée partiellement sur le Guide : *Gérer et ouvrir ses codes et logiciels selon les principes FAIR*. Pasche, E. et Delamadeleine, C. HES-SO. 2025 [@Pasche2025]. 
+:::
+
+## Codes et logiciels
+
+**Code** et **logiciel** ne sont pas deux concepts équivalents. Les deux sont produits, utilisés et publiés dans la recherche et il est important de les distinguer.
+
+:::: {.columns .font-mid}
+::: {.column}
+**Code**
+ 
+- fichiers écrits dans un langage de programmation (ex : Python, R) 
+- compilables ou interprétables
+- conçus pour des tâches spécifiques: nettoyage des données, analyse, automatisation, visualisation de données, évaluation, etc.
+:::
+::: {.column}
+**Logiciel**
+
+- code structuré et packagé, deployable, distribuable, intégrable 
+- contient du code ainsi que d'autres composants: fichiers config, documentation, bibliothèques et dépendances.
+- peut être versionné, enrichi et intégré.
+:::
+
+::::
+
+::: {.notes}
+Dans le contexte de la recherche, les termes 
+« code » et « logiciel » sont souvent utilisés de 
+manière interchangeable. Pourtant, ils renvoient 
+à des niveaux d’organisation et d’intention 
+différents : le logiciel repose toujours sur du 
+code, mais tout code n’a pas vocation à devenir 
+un logiciel. Ce chapitre clarifie ces distinctions  
+et décrit les différents statuts de diffusion.[@Pasche2025]
+:::
+
+## Code dans la recherche
+
+Des chercheurs de tous les domaines créent et/ou utilisent du *code* dans le cadre de la recherche.
+
+ - Exemples:
+    - Un script *[R](https://www.r-project.org/)* pour extraire des informations d'un CSV.
+    - Un script *[Python](https://www.python.org/)* pour l'analyse statistique.
+    - Un fichier [HTML](https://html.spec.whatwg.org/)/JavaScript [@w3schoolHTML] pour visualiser des données sur une carte.
+  
+    - Un notebook [Jupyter](https://jupyter.org/) pour faire du nettoyage des données.
+    - Un script [BASH](http://www.gnu.org/software/bash/) pour exécuter automatiquement une évaluation de benchmarking.
+
+## Code dans la recherche (exemple)
+
+::: {.columns}
+
+::: {.column}
+
+Par exemple, ce script *Python* prend des données brutes et les importe à un *DataFrame* [Pandas](https://pandas.pydata.org/), pour après l'exporter à Excel  avec du formatage.
+
+Ce type de scripts de code sont utilisés typiquement dans des projets de recherche, et doivent être documentés, et mis à disposition avec l'article de recherche associé, pour garantir la reproductibilité des résultats.
+:::
+
+::: {.column}
+
+![Exemple de script Python [:link:](https://github.com/balapriyac/data-science-tutorials/tree/main/useful_python_data_analysis_scripts)](images/python-script.png){.lightbox}
+:::
+:::
+
+
+## Code et dépendances
+
+Même des scripts de code simples comme celui en `Python` ci-dessous, utilisent souvent des *bibliothèques* (librairies comme [`numpy`](https://numpy.org/)).  
+
+Il est important de gérer ces dépendances et leurs version de manière à que ces bouts de code soient *reproductibles*. 
+
+```{.python code-line-numbers="7,9"}
+import numpy as np
+import matplotlib.pyplot as plt
+
+r = np.arange(0, 2, 0.01)
+theta = 2 * np.pi * r
+fig, ax = plt.subplots(subplot_kw={'projection': 'polar'})
+ax.plot(theta, r)
+ax.set_rticks([0.5, 1, 1.5, 2])
+ax.grid(True)
+plt.show()
+```
+  
+## Quiz : code et recherche
+
+Quelle phrase est juste ? Cliquez sur l'option correcte :
+
+```{r}
+opts_p <- c(
+   "Un fichier `CSV` est considéré comme du code.",
+   "Le code de recherche est produit uniquement par des chercheurs en informatique et ingénierie.",
+   "Un script ne devrait pas être rajouté comme annexe d'un article scientifique.",
+   answer = "Dans la recherche le code aide souvent à améliorer la reproductibilité.",
+   "Il faut éviter d'utiliser des bibliothèques pour que le code soit indépendant."
+)
+```
+
+`r longmcq(opts_p)`
+
+## Logiciel
+
+::: {.callout-note title="Logiciel"}
+Un **logiciel** est une forme plus structurée et 
+pérenne de code[@Pasche2025]. 
+:::
+
+Un logiciel contient du code, mais aussi d’autres composants, ex :
+
+::: {.font-mid}
+
+ - fichiers de configuration
+ - documentation 
+ - interfaces utilisateur
+ - bibliothèques externes
+ - etc.
+:::
+Un logiciel peut *évoluer*, être *versionné*, 
+être *enrichi* par des contributions externes, être 
+*distribué*, ou être *intégré* dans d’autres logiciels.
+
+## Complexité des logiciels 
+
+Un logiciel est composé de plusieurs fichiers de code, configuration, et déploiement, chacun avec des centaines ou milliers de lignes, et souvent le fruit d'une collaboration de plusieurs personnes.
+
+![Exemple de logiciel: App pour la qualité de l'air à Zurich [:link:](https://renkulab.io/p/renku-team/zurich-air-quality-analysis)](images/software-complex.png){.lightbox}
+
+
+
+## Logiciels dans la recherche
+
+Dans la recherche une grande hétérogénéité de logiciels est produite, en fonction de leur[@Pasche2025] :
+
+::: {.incremental .font-mid}
+ - **Complexité** : notebooks, scripts, systèmes complexes, applications, etc. 
+ - **Durée de vie** : semaines, mois, plusieurs années 
+ - **Équipes** : seul·e, équipe de plusieurs personnes, communautés 
+ - **Usages** : collecte, traitement, visualisation, etc.
+ - **Résultats** : systèmes modèles, algorithmes
+:::
+
+Vues ces différences, la gestion du *cycle de vie* et la potentielle publication d'un logiciel peut varier également.
+
+
+
+::: {.notes}
+
+Dans la recherche, les codes et logiciels varient largement par leur complexité (d’un simple 
+script à un programme structuré en milliers de lignes), leur durée de vie (de quelques 
+semaines à plusieurs années), leurs modes de développement (seul·e, en équipe ou en 
+communauté) et leurs usages, qu’ils servent d’outils (collecte, traitement, visualisation) 
+ou constituent des résultats en soi (modèles, algorithmes). Ces caractéristiques spécifiques entraînent des modalités d’ouverture qui  
+leur sont propres.
+:::
+
+## Logiciel ou données ?
+
+Un **logiciel** est du **data**[@eScienceCenter], mais un type spécial de data. Comme toute donnée, un logiciel peut être:
+
+ - stocké sous forme des *bits*
+ - lu, traité, interprété
+ - l'entrée ou sortie (*input*/*output*) d'un processus
+ - assigné à un [DOI](https://www.doi.org/) ![](images/doi.png){width=40}
+ - lié à une [licence](https://choosealicense.com/fr/)
+ - publié dans un dépôt (*repository*)
+
+
+## Logiciel: un type spécial de data [@eScienceCenter]
+
+En plus, un logiciel est:
+
+::: {.incremental}
+ - **exécutable** : il doit être exécuté pour avoir une utilité 
+
+ - **complexe** : il est interconnecté avec d'autres systèmes, logiciels, services externes, etc.
+
+ - **interdépendant** : il utilise des données et d'autres logiciels dont il dépend pour fonctionner.
+
+ - **dynamique** : il doit être régulièrement mis à jour pour fonctionner dans le temps.
+:::
+
+
+
+## Quiz: Code ou pas ?
+
+Cliquez sur les exemples suivants que vous considérez comme du code:
+
+```{r}
+opts_p <- c(
+   "Un fichier README qui décrit le dataset utilisé dans un projet.",
+   answer = "Un fichier R qui est utilisé pour calculer des paramètres démographiques.",
+   "Un fichier XML qui contient les métadonnées de mon dataset.",
+   answer = "Un fichier Excel avec des formules pour obtenir des paramètres statistiques."
+)
+```
+
+`r longmcq(opts_p)`
+
+::: {.callout-tip appearance="default" collapse="false"}
+ 
+::: {.fragment}
+ - Un fichier README est plutôt un fichier de métadonnées, mais pas du code. En revanche, c'est une bonne pratique d'accompagner le code avec un fichier README comme partie de la documentation. 
+:::
+:::
+
+
+## Code ou pas ?
+
+   - Un fichier `README` est plutôt un fichier de métadonnées, mais pas du code.
+   - Un fichier `XML` de métadonnées fait partie d'un dataset, il le décrit.
+   - Un fichier Excel contient des données principalement, mais les formules peuvent être considérées comme du code
+
+## Logiciels de recherche
+
+
+ > Les **logiciels de recherche comprennent** les fichiers de *code source*, les *algorithmes*, les *scripts*, les *flux de travail* informatiques et les *exécutables* qui ont été créés au cours du processus de recherche ou à des fins de recherche.
+
+
+![](images/fair4RS-cons.png){width=30%}
+
+::: aside
+Définition du Working Group FAIR4FS [@gruenpeter_2021_5504016]
+:::
+
+## Logiciels utilisés dans recherche
+
+ > Les composants logiciels (par exemple, les *systèmes d'exploitation*, les *bibliothèques*, les *dépendances*, les *paquets*, les *scripts*, etc.) qui sont utilisés pour la recherche mais qui n'ont pas été créés au cours de celle-ci ou dans un but clairement lié à la recherche doivent être considérés comme des **logiciels utilisés dans le cadre de la recherche** et non comme des logiciels de recherche. 
+
+![](images/fair4RS-cons.png){width=30%}
+
+
+::: aside
+Définition du Working Group FAIR4FS [@gruenpeter_2021_5504016]
+:::
+
+
+## Cycle de vie des logiciels de recherche
+
+Les logiciels évoluent et passent par différentes étapes dès la conception à la publication et réutilisation.
+
+![Cycle de vie des logiciels de recherche selon la Task Force Research Software de l'EOSC [@guy_courbebaisse_2023_8324828]](images/software-lifecycle.png)
+
+![](images/eosc.png){width=20%}
+
+
+
+## Diffusion des logiciels de recherche
+
+Le statut de diffusion du logiciel est lié à la *licence*, qui indique si et comment le logiciel peut être utilisé, modifié ou distribué. 
+
+En générale on parle de logiciels:
+
+  - Propriétaires
+  - Libres
+  - Open Source
+  - FAIR
+
+
+
+## Logiciels propriétaires 
+
+
+
+ - Code source et utilisation définis par l’auteur·e ou l’ayant droit. 
+ - Le code source n’est pas 
+accessible 🔒
+ - La diffusion du logiciel est 
+limitée et l’usage restreint. 
+ - Plupart des logiciels commerciaux, aussi des formes hybrides (code visible mais pas libre). 
+
+::: {.notes}
+le code source et son 
+utilisation sont définis par l’auteur·e ou 
+l’ayant droit. La licence porte souvent sur 
+le code objet, le code source n’est pas 
+accessible, la diffusion du logiciel est 
+limitée et l’usage restreint. C’est le cas de la 
+plupart des logiciels commerciaux, mais il 
+existe aussi des formes hybrides où le code 
+est visible sans être véritablement libre. 
+:::
+
+
+
+## Logiciels Open source
+
+ - Donne un accès libre et sans restriction 
+à son code source^[Open Source Initiative [OSI](https://opensource.org/)].   
+ - Peut être utilisé, 
+modifié et redistribué *librement*, sans 
+discrimination d’usage, de distribution  
+ou de technologie. 
+ - Pas possible de restreindre l’utilisation du logiciel. 
+ - Redistribution peut être conditionnée.
+
+
+![](images/osi-logo.png){width=20% fig-align="center"}
+
+
+
+::: {.notes}
+ : selon la définition de l’Open 
+Source Initiative https://opensource.org/, un logiciel open source 
+donne un accès libre et sans restriction 
+à son code source. Il peut être utilisé, 
+modifié et redistribué librement, sans 
+discrimination d’usage, de distribution  
+ou de technologie. Il n’est pas possible  
+de restreindre l’utilisation du logiciel d’une 
+manière ou d’une autre. La redistribution 
+quant à elle peut être conditionnée.
+:::
+
+## Logiciels libres 
+
+ - Garantit les libertés 
+essentielles : *« exécuter, copier, distribuer, étudier, modifier et améliorer »* ces logiciels [@gnu-libre]. 
+ - Le code source est ouvert, et l’accent est 
+mis sur les droits des utilisateur·trices.
+ - L’approche *« libre »* se recoupe largement 
+avec celle de l’Open source. La différence 
+tient surtout à la philosophie [@fsf]. 
+
+![](images/fsf.png){width=25%}
+
+
+## FAIR Software 
+
+ - FAIR: ensemble de principes à 
+appliquer afin de rendre les codes et logiciels [@fair-software-eu] :    
+   * **faciles à trouver** (findable), 
+   * **accessibles** (accessible), 
+   * **interopérables** (interoperable), 
+   * **réutilisables** (reusable)
+ - Logiciels libres ou open source facilement conformes avec FAIR. 
+ - Logiciels propriétaires peuvent appliquer certains principes (ex : documentation ou métadonnées accessibles)
+ - Conformité limité pour logiciels propriétaires.
+
+::: aside
+Voir: [FAIR Software](https://fair-software.eu/)
+:::
+
+::: {.notes}
+FAIR Software, souvent synonyme d’Open 
+Source Software, est une des dimensions de 
+l’Open Science ayant pour objectif général de 
+rendre les codes et logiciels produits et utilisés 
+dans le cadre de la recherche scientifique, 
+accessibles au public, conformes aux principes 
+FAIR (Findable, Accessible, Interoperable, 
+Reusable). Ce chapitre présente les avantages 
+d’ouvrir ses codes et logiciels et décrit les 
+principes FAIR adaptés aux codes et logiciels.
+:::
+
+## Pourquoi ouvrir ses codes et logiciels ?
+
+Avantages, pour la communauté scientifique [@lille-code-logiciels] :
+
+ * *Favorise la collaboration* : d’autres chercheur·euses peuvent contribuer, enrichir le projet. 
+
+ * *Accélère la découverte scientifique* : logiciel publié contribue à son amélioration continue 
+et émergence de nouvelles idées.
+
+ * *Fait gagner du temps* : éviter de repartir de zéro ni réinventer la roue.
+
+ * *Favorise la transparence* : permet de reproduire précisément les résultats. Facilite la détection d’erreurs ou de biais. 
+
+ * *Augmente la visibilité* : logiciel publié et citable valorise les compétences des auteur·es. 
+
+::: {.notes}
+Ouvrir ses codes et logiciels dans un contexte 
+de recherche présente de nombreux avantages, 
+tant pour la communauté scientifique que 
+pour les chercheur·euses. En voici quelques 
+exemples16 https://www.enssib.fr/bibliotheque-numerique/documents/70809-passeport-pour-la-science-ouverte-codes-et-logiciels.pdf : 
+∙ Favorise la collaboration : d’autres 
+chercheur·euses peuvent contribuer, 
+enrichir le projet, favorisant ainsi  
+l’émergence de nouvelles collaborations. 
+Par exemple, scikit-learn a réuni plus de  
+500 contributeur·trices17. https://book.the-turing-way.org/reproducible-research/open/open-source/#rr-open-source-benefitsresearch
+∙ Accélère la découverte scientifique :  
+un code ou logiciel bien structuré et publié 
+contribue à son amélioration continue 
+et à l’émergence de nouvelles idées 
+scientifiques.
+∙ Fait gagner du temps : un code ou logiciel 
+ouvert et bien documenté peut être facile
+ment réutilisé, évitant de repartir de zéro 
+mais aussi de réinventer la roue.
+
+∙ Favorise la transparence de la recherche 
+scientifique : un code ou logiciel ouvert 
+permet de reproduire précisément les 
+résultats au-delà des descriptions textuelles 
+qui introduisent des ambiguïtés. L’ouverture 
+facilite la détection d’erreurs ou de biais. 
+Selon Soergel, de nombreux codes ou 
+logiciels peuvent contenir des erreurs non 
+détectées par leurs auteur·es18 https://f1000research.com/articles/3-303/v2.
+∙ Augmente la visibilité : un code ou logiciel 
+publié et citable augmente la visibilité et 
+valorise les compétences des auteur·es et 
+de leurs équipes. 
+
+:::
+
+
+## Quiz : diffusion des logiciels 
+
+ * En général le code des logiciels *propriétaires* :  `r mcq(c("est disponible en open source", "a une licence CC-BY non commerciale", "est conforme aux principes FAIR", answer = "ne peut pas être redistribué sans permission de l'auteur"))`
+
+ * Un logiciel *open source* : `r mcq(c("permet d'installer le logiciel mais pas le modifier", answer="peut établir des conditions de redistribution", "est ouvert seulement pour les contributeurs", "ne peut pas être utilisé pour une solution commerciale","est toujours un logiciel libre"))`
+
+ * Les logiciels *libres* : `r mcq(c("ne peuvent pas être installés sur Windows qui est propriétaire", answer="ont le code ouvert à tous", "sont définis comme des logiciels gratuits", "sont dans le domaine public"))`
+
+ * Un logiciel *FAIR* : `r mcq(c("est toujours open source", "est toujours un logiciel libre", "impose une licence libre", answer="peut être aussi un logiciel commercial"))`
+
+## Les principes FAIR  
+ 
+
+:::: {.columns}
+
+::: {.column width="80%"}
+
+ * Initialement conçus pour les données de recherche. 
+ 
+ * Application aux codes et logiciels nécessite adaptations à cause des spécificités:
+      * [caractère exécutable]{style="font-size:0.8em"}
+      * [composition]{style="font-size:0.8em"} 
+      * [évolution continue]{style="font-size:0.8em"}
+
+ * Déclinaison des principes FAIR proposée par 
+le groupe de travail FAIR4RS [@chue_hong_2022_6623556] (Research Data Alliance).
+
+
+![](images/rda-logo.png){width=20%}
+:::
+
+::: {.column width="20%"}
+![](images/fair.jpg){width=100% fig-align="center" } 
+
+:::
+
+::::
+
+::: aside
+[FAIR for Research Software (FAIR4RS) Working Group](https://www.rd-alliance.org/groups/fair-research-software-fair4rs-wg/activity/)
+:::
+
+
+
+## FAIR: Facile à trouver (*Findable*) 
+
+Logiciels et métadonnées faciles à trouver par les humains et les machines. 
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+ * **F1.** Identifiant unique et permanent attribué au logiciel.
+   - **F1.1.** Identifiants distincts pour des composants du logiciel de niveau de granularité différents.
+
+   - **F1.2.** Identifiants distincts pour différentes versions du logiciel.
+
+:::
+
+::: {.column width="45%"}
+
+ * **F2.** Logiciels décrits avec des métadonnées riches.
+
+ * **F3.** Métadonnées incluent explicitement l’identifiant du logiciel.
+
+ * **F4.** Métadonnées FAIR, consultables et indexables.
+:::
+
+::: {.column width="10%"}
+![](images/fair-f.png){width=100% fig-align="center" } 
+
+:::
+
+::::
+
+:::{.notes}
+Les logiciels et les métadonnées qui leur sont associées sont faciles à trouver par les 
+humains et les machines.
+:::
+
+## FAIR: Accessible (*Accessible*)
+
+Logiciel et métadonnées peuvent être récupérés via des protocoles normalisés.
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+ * **A1.** Logiciel récupérable grâce à son identifiant avec un protocole de 
+communication standardisé.
+
+   * **A1.1.** Protocole ouvert, libre et universellement implémentable.
+
+   * **A1.2.** Protocole permet l’authentification et autorisation.
+:::
+
+::: {.column width="45%"}
+
+ * **A2.** Métadonnées accessibles, même si le logiciel n’est plus disponible.
+:::
+
+::: {.column width="10%"}
+![](images/fair-a.png){width=100% fig-align="center" } 
+:::
+
+::::
+
+## Interopérable (*Interoperable*)
+
+Les logiciels interagissent avec d’autres logiciels en échangeant des (méta)données, et via des interfaces de programmation 
+d’applications (API).
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+ * **I1.** Les logiciels lisent, écrivent et échangent des données en suivant les normes 
+communautaires du domaine.
+:::
+
+
+::: {.column width="45%"}
+
+ * **I2.** Le logiciel inclut des références qualifiées à d’autres objets.
+:::
+
+::: {.column width="10%"}
+![](images/fair-i.png){width=100% fig-align="center" } 
+:::
+
+::::
+
+## Réutilisable (*Reusable*)
+
+Un logiciel est à la fois utilisable (peut être exécuté) et réutilisable (peut être examiné, 
+modifié, évolué ou incorporé dans un autre logiciel).
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+ * **R1.** Logiciel décrit avec des attributs précis et pertinents.
+     * **R1.1.** Le logiciel reçoit une licence claire et accessible.
+ 
+     * **R1.2.** Le logiciel inclut des informations détaillées de provenance.
+
+:::
+
+::: {.column width="45%"}
+ * **R2.** Le logiciel comprend des références à d’autres logiciels.
+
+ * **R3.** Le logiciel répond aux normes communautaires applicables au domaine.
+:::
+
+::: {.column width="10%"}
+![](images/fair-r.png){width=100% fig-align="center" } 
+:::
+
+::::
+
+## Quiz des principes FAIR
+
+ * La *R* des principes FAIR veut dire : `r mcq(c("Reproductible", "Raisonnable", "Reconfigurable", answer = "Réutilisable"))`
+
+ * Un logiciel *facile à trouver* devra avoir un : `r mcq(c("code open source", answer="identifiant unique", "protocole ouvert", "fichier readme"))`
+
+ * Les logiciels *interopérables* se caractérisent pour avoir : `r mcq(c("des licences ouvertes", answer="des interfaces standard", "des identifiants DOI", "du versioning"))`
+
+ * L'*accessibilité* FAIR implique forcément : `r mcq(c("la mise en open source de tout le code", "l'access écriture dans le repo Git", "l'obligation d'utiliser des licences ouvertes", answer="l'access aux métadonnées du logiciel"))`
+
+## Cadre légal et questions juridiques 
+
+Les possibilités d'ouverture et réutilisation des logiciels sont conditionnées par un *cadre légal*[^legal]. Parmi les principaux ont peut mentionner : ⚖️
+
+ * Droit d'auteur ✍️
+
+ * Droit des brevets 📃
+
+ * Protection des données 🛡️
+
+[^legal]: Pour approfondir : [Obligations légales et éthiques](https://hes-so.libguides.com/open-research-data-software/obligations-legales-ethiques?preview=81a7a63cce0fddfd24c31128fe55338d#droits-de-propriete-intellectuelle)
+
+::: {.notes}
+Les codes et logiciels s’entourent de cadres 
+légaux qui conditionnent les possibilités 
+d’ouverture et de réutilisation ultérieures9 ( Des obligations contractuelles, par exemple lors de partenariat avec 
+des entreprises, peuvent également conditionner leur ouverture.).  
+
+:::
+
+## Droit d’auteur·e
+
+En Suisse : protection automatique des logiciels par le droit d’auteur·e à condition qu’ils 
+soient des *créations de l’esprit* ayant un *caractère individuel* [LDA. Art.2](https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/fr). Les principes suivants sont suivis:
+
+ * Protection du droit d’auteur·e pour les logiciels de 50 ans après le décès de l’auteur·e.
+
+ * Protection pour le code source, exécutables, l’architecture, documentation. 
+ 
+ * Les idées, concepts ou algorithmes pas protégés par le droit d’auteur·e.
+
+ * Les algorithmes et concepts sujets à d'autres protections légales : concurrence, secrets commerciaux ^[[Voir détails](https://www.epfl.ch/research/technology-transfer/fr/annoncer/gerer-votre-logiciel/comprendre/)]
+
+
+## Droit d’auteur·e : moral et patrimonial
+
+Le droit d’auteur·e comporte deux volets :
+
+::: {.columns .font-mid}
+
+::: {.column}
+
+#### Le droit moral
+ * incessible, garantit la 
+paternité de l’œuvre aux développeur·euses 
+
+ * autres contributeur·trices doivent être 
+reconnu·es scientifiquement
+
+ * autres contributeur·trices ne bénéficient pas de ce droit sans contribution directe à l’écriture du code.
+
+:::
+::: {.column}
+
+#### Le droit patrimonial 
+
+ * concerne l’utilisation du code ou logiciel 
+
+ * pour les hautes écoles suisses : peut impliquer un transfert de droits.
+      * Ex: HES-SO : titulaire des droits d'utilisation exclusifs des logiciels que leurs collaborateurs créent ^[[Art. 15.2, Convention intercantonal sur la HES-SO](https://www.lexfind.ch/fe/fr/tol/19537/fr)].    
+      * 12 mois après création du logiciel, seule la haute école peut décider de son utilisation. 
+:::
+
+:::
+
+
+
+## Droit des brevets
+
+Un logiciel peut être protégé par le droit des brevets, avec des conditions:
+
+ * nouveauté, activité inventive et applicabilité industrielle. 
+ * protection couvre également l’idée à l’origine du logiciel. 
+ * En Suisse 🇨🇭 :
+   * un logiciel n’est pas brevetable sauf s’il produit un effet technique mesurable
+   * Protection rare dans le milieu académique
+   * la diffusion d’un logiciel rendrait l’obtention d’un brevet impossible, par manque de nouveauté
+
+
+
+## Protection des données
+
+Le droit sur la protection des données est applicable si un logiciel traite des *données personnelles*.
+
+En Suisse :switzerland: :
+
+  * Les hautes écoles et universités sont soumises aux **lois cantonales** pour le traitement de données personnelles. 
+    - Ex : LPrD Fribourg [@lprd-fribourg], LPrD Vaud [@lprd-vaud].    
+
+  * Les écoles fédérales et institutions de droit privé sont soumises à **Loi fédérale** sur la protection des données [LPD](https://hes-so.libguides.com/open-research-data-software/obligations-legales-ethiques#protection-des-donnees-personnelles).    
+
+::: {.notes}
+Si un code ou logiciel traite de données 
+personnelles, il entre dans le champ du droit de 
+la protection des données. Les hautes écoles, 
+en qualité de personnes morales délégataires  
+de tâches publiques cantonales, sont soumises 
+aux différentes lois cantonales pour tout 
+traitement de données personnelles effectué 
+dans le cadre de leurs activités [@Pasche2025]. La loi cantonale 
+applicable est celle du canton où se trouve 
+le siège de la haute école responsable 
+du traitement des données personnelles. 
+Changins, l’EHL et la Manufacture sont des 
+institutions de droit privé, par conséquent, 
+elles sont soumises à la Loi fédérale sur la 
+protection des données [LPD](https://hes-so.libguides.com/open-research-data-software/obligations-legales-ethiques#protection-des-donnees-personnelles) 
+
+:::
+
+
+::: {.notes}
+
+Réutilisation des logiciels de tiers
+
+Pour pouvoir utiliser un code source ou logiciel 
+d’un·e tiers ainsi que leur documentation, il 
+est impératif d’avoir une autorisation, qui peut 
+être octroyée par la ou le titulaire du droit 
+ou découler directement de la loi sur le droit 
+d’auteur·e. Lorsqu’un logiciel est utilisé ou 
+diffusé, il peut être accompagné d’une licence 
+dont les termes permettent de connaître 
+les conditions d’utilisation et les obligations 
+associées. Il s’agit également de vérifier si ces 
+codes sources ou logiciels contiennent des 
+données personnelles. Si tel est le cas, il est 
+recommandé de « prévoir un contrat ; en règle 
+générale, un tel contrat est dans l’intérêt du 
+tiers qui met à disposition les données car il 
+porte la responsabilité de la communication  
+des données »
+:::
+
+
+## Quiz : questions juridiques
+
+Cliquez sur la phrase correcte :
+
+```{r}
+opts_p <- c(
+   "Le droit d'auteur est applicable uniquement si le logiciel traite des donnes personnelles.",
+   "Selon le droit moral toute personne ayant écrit une ligne de code devienne auteur.",
+   "Selon le droit patrimonial une haute école a la paternité du logiciel.",
+   answer = "La publication du code d'un logiciel complique l'obtention d'un brevet.",
+   "Un algorithme est automatiquement protégé par le droit d'auteur."
+)
+```
+
+`r longmcq(opts_p)`
+
+
+## References

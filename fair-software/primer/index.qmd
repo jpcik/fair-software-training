@@ -1,0 +1,29 @@
+---
+title: "Primer on FAIR software"
+subtitle: "Guidelines for implementing the FAIR principles in research software" 
+image: images/guide-fair.png
+categories: 
+  - Primer
+order: 1
+author:    
+  - name: Emilie Pasche
+    orcid: 0000-0002-9118-5762    
+  - name: Constance Delamadeleine
+    orcid: 0009-0009-6282-9336
+#doi: https://doi.org/10.5281/zen1odo.8354360
+execute:
+  echo: false
+  eval: false   
+embed-resources: false
+toc: true
+toc-depth: 4
+#bibliography: ./references.bib
+---
+
+#### Guide: Gérer et ouvrir ses codes et logiciels selon les principes FAIR
+
+This guideline by Emilie Pasche and coordinated/edited by Constance Delamadeleine (HES-SO, Switzerland) was published by the University of Applied Sciences and Arts Western Switzerland as a guide (in French) for researchers regarding best practices in opening software code. 
+
+<iframe allowfullscreen class="pdf" src="https://hes-so.libguides.com/ld.php?content_id=36214748" width="100%" height="800px" style="border: 2px solid black;">
+
+</iframe>

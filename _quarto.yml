@@ -1,0 +1,33 @@
+project: 
+  type: website
+  render:  
+    - "**/*.qmd" 
+  brand: _brand.yml
+
+website:  
+    title: Home
+    #favicon: 'pot-of-food.svg'
+    page-navigation: true
+    back-to-top-navigation: true
+    page-footer:        
+        left: |
+          Made with [![](https://quarto.org/quarto.png){fig-alt="Quarto" width=65px}](https://quarto.org/) \
+          \ by [HES-SO University of Applied Sciences and Arts Western Switzerland](https://hes-so.ch) 
+        right: |
+           Free under the [CC BY international license 4.0 ](https://creativecommons.org/licenses/by/4.0/). \
+           \ Source code on [![](https://images.ctfassets.net/xz1dnu24egyd/1hnQd13UBU7n5V0RsJcbP3/769692e40a6d528e334b84f079c1f577/gitlab-logo-100.png){fig-alt="Git" width=65px}](https://github.com)                       
+    navbar:            
+       background: light
+       right:       
+          - text: "Training bundles"
+            href: fair-software/index.qmd 
+
+format:
+    html: 
+      lightbox: true
+      embed-resources: true
+ 
+echo: false
+warning: false
+freeze: auto
+

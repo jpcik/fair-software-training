@@ -1,0 +1,156 @@
+---
+title: "Checklist"
+image: images/fair-code.png
+subtitle: "Checklist logiciels de recherche" 
+categories: 
+  - Formation
+format: 
+  revealjs:   
+    logo: bundles/open-review/slides/images/logo_hesso_light.svg
+    width: 1200
+    height: 900
+    theme: default
+    embed-resources: true
+    menu: true
+    pdf: true
+    navigation-mode: linear 
+    controls: true    
+    #smaller: true
+    auto-stretch: false    
+    progress: true
+    slide-number: true
+    footer: "HES-SO University of Applied Sciences and Arts Western Switzerland"
+    css: [assets/webex.css]
+    include-after-body: [assets/webex.js]
+    min-scale: 0.5
+    max-scale: 2
+bibliography: references.bib 
+csl: assets/nature.csl
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+library(webexercises)
+```
+
+```{r, echo = FALSE, results='asis'}
+# Uncomment to change widget colours:
+#style_widgets(incorrect = "goldenrod", correct = "purple", highlight = "firebrick")
+```
+
+
+## Planifier
+
+  [] Rédiger un Software Management Plan (SMP)
+  [] Réutiliser des codes et logiciels de tiers
+  [] Vérifier si des codes ou logiciels existent déjà
+  [] Évaluer leur fiabilité et pertinence (p. ex., tests, documentation, communauté)
+  [] Vérifier la licence et la compatibilité avec le projet
+  [] Vérifier les droits accordés ou toutes autres conditions de réutilisation
+  [] Noter les références complètes (DOI, URL, version) pour documentation et citation
+
+
+## Organiser
+Utiliser un système de contrôle de versions
+
+  [] Installer un système de contrôle de versions (p. ex., Git)
+  [] Héberger le code sur une forge logicielle si possible institutionnelle (p. ex., GitHub, GitLab)
+  [] Suivre les modifications via des commits réguliers
+  [] Rédiger des messages de commit clairs respectant les standards tels que Conventional Commits
+  [] Taguer les versions officielles avec les tags Git
+  [] Nommer les versions officielles selon le Semantic Versioning
+
+Choisir des langages de programmation et des formats de données ouverts
+
+  [] Utiliser un langage de programmation ouvert (p. ex., Python, R)
+  [] Utiliser des formats de données ouverts pour les fichiers produits ou utilisés (p. ex., CSV, JSON)
+
+Bonnes pratiques pour un code propre
+  
+  [] Développer un code lisible et bien structuré dès le départ du projet
+  [] Suivre les conventions de style adaptées au langage utilisé
+  [] Utiliser des outils automatiques pour vérifier et appliquer le style (p. ex., Flake8, Prettier)
+  
+Protéger et sécuriser
+  [] Chiffrer les fichiers contenant des données personnelles, par exemple avec Git-crypt (outil à valider avec votre service informatique) 
+  [] Conserver les mots de passe en dehors du dépôt/forge
+  [] Contacter votre service juridique et/ou informatique pour connaître l’ensemble des mesures à mettre en place en cas de traitement de données personnelles 
+
+
+## Préparer l’ouverture
+
+  [] Éventuellement, refactorer le code pour améliorer la lisibilité, la cohérence et la conformité aux bonnes pratiques 
+
+Documenter le code ou logiciel
+
+  [] Ajouter un fichier «README» à la racine du dépôt pour documenter le code
+  [] Fournir des exemples d’usage ou un notebook de démonstration
+  [] Documenter directement le code en suivant les standards du langage (p. ex., docstrings, JSDoc)
+  [] Vérifier que la documentation est suffisante en demandant à une personne externe 
+
+Documenter les auteur·es
+
+  [] Ajouter un fichier «AUTHORS» à la racine du dépôt listant les contributeur·ices et leurs rôles
+
+Gérer les dépendances
+
+  [] Lister toutes les dépendances utilisées et leurs versions exactes
+  [] Utiliser l’outil adapté selon le langage et l’usage (p. ex., package.json, renv.lock, requirements.txt)
+  [] Si nécessaire, encapsuler l’environnement pour la portabilité/reproductibilité (p. ex., conda, Docker)
+
+Protéger et sécuriser
+
+  [] Vérifier que le code ne contient pas ou plus d’éléments confidentiels (p. ex., mots de passe) ou de données personnelles
+  [] Nettoyer le dépôt avant le partage des données en accès libre afin de supprimer toutes données personnelles ou confidentielles (p. ex., historique des modifications) 
+  [] Privilégier des jeux de données factices ou synthétiques 
+
+Garantir le FAIRness 
+  [] Autoévaluer le FAIRness avec la FAIR Software Checklist 
+
+
+
+Gérer les métadonnées
+
+  [] Ajouter un fichier CodeMeta à la racine du dépôt pour décrire le code/logiciel
+  [] Ajouter un fichier CITATION.cff pour indiquer comment citer le code/logiciel
+
+Choisir une licence
+  
+  [] Déterminer la licence adaptée en fonction des directives internes de votre haute école, des partenaires et des dépendances
+  [] Choisir entre licence permissive ou copyleft selon l’objectif de partage et de réutilisation
+  [] Ajouter un fichier «LICENSE» à la racine du dépôt avec le texte complet de la licence
+
+Choisir un dépôt
+  [] Déposer une version stable du code/logiciel dans un dépôt fiable et FAIR tel que Zenodo
+  [] Ajouter les métadonnées nécessaires
+  [] Vérifier l’archivage du code/logiciel dans Software Heritage ou l’ajouter manuellement
+
+Référencer et citer
+  
+  [] Identifier tous les jeux de données, logiciels ou outils dont dépend le code/logiciel
+  [] Les référencer dans le «README» et dans les métadonnées  
+  [] Préciser la version exacte utilisée si le DOI n’est pas versionné
+  [] Indiquer les parties réutilisées ou modules spécifiques si usage partiel
+
+Valoriser
+
+  [] Annoncer la publication du code/logiciel via des listes de diffusion, des réseaux sociaux ou tout autre canal
+  [] Annoncer la publication du code/logiciel à sa haute école (en fonction des directives internes)
+  [] Publier éventuellement un article dédié dans un journal spécialisé
+  [] Ajouter le code/logiciel à son profil ORCID ou autre système d’identification d’auteur·es
+
+
+Après le projet
+
+Évaluer la reproductibilité, assurer la maintenance et la qualité après le partage
+
+  [] Soumettre le code à une vérification indépendante (p. ex., CODECHECK, ReproHack)
+  [] Ajouter un fichier «CHANGELOG» pour documenter les évolutions entre les versions
+  [] Ajouter un fichier «CONTRIBUTING» pour expliquer comment contribuer (p. ex., bugs, nouvelles fonctionnalités)
+  [] Ajouter un fichier «CODE_OF_CONDUCT» pour préciser les règles de comportement et de gestion des conflits
+  [] Indiquer dans le fichier «README» l’état du projet (actif, en veille, abandonné)
+  [] Mettre en place des tests automatiques pour vérifier le bon fonctionnement du code
+
+
+## References

@@ -1,0 +1,920 @@
+---
+title: "Organisation et développement des logiciels de recherche"
+from: markdown+emoji
+image: images/fair-code.png
+subtitle: "Formation et guide pour le développement des logiciels de recherche" 
+author:      
+  - name: "Jean-Paul Calbimonte"
+    orcid: 0000-0002-0364-6945
+    affiliations: 
+      - name: HES-SO University of Applied Sciences and Arts Western Switzerland
+        city: Geneva
+        url: https://hes-so.ch
+    institute:
+    - name: HES-SO University of Applied Sciences and Arts Western Switzerland
+      city: Geneva
+      url: https://hes-so.ch
+license: "CC BY"
+funding: swissuniversities
+abstract: >
+  Cette formation est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 2025. 
+categories: 
+  - Formation
+format: 
+#  pdf: default
+#  html: 
+#    output-file: develop-web.html
+#    theme: cosmo
+#    css: [assets/webex.css]
+#    include-after-body: [assets/webex.js]
+  revealjs:   
+    logo: images/hes-so-white.png
+    width: 1500
+    height: 900
+    #width: 1200
+    #height: 900
+    theme: [dracula,assets/styles.scss]
+    embed-resources: true
+    menu: true
+    pdf: true
+    navigation-mode: linear 
+    controls: true    
+    #smaller: true
+    auto-stretch: false    
+    progress: true
+    slide-number: true
+    footer: "HES-SO University of Applied Sciences and Arts Western Switzerland"
+    css: [assets/webex.css]
+    include-after-body: [assets/webex.js]
+    min-scale: 0.5
+    max-scale: 2
+    link-external-icon: false
+    link-external-newwindow: true
+    title-slide-attributes: 
+      data-background-size: 20%
+      data-background-image: images/hes-so-white.png
+      data-background-position: 50% 2%
+bibliography: references.bib 
+csl: assets/nature.csl
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+library(webexercises)
+```
+
+```{r, echo = FALSE, results='asis'}
+# Uncomment to change widget colours:
+#style_widgets(incorrect = "goldenrod", correct = "purple", highlight = "firebrick")
+```
+
+
+## Introduction
+
+Cette formation vise à introduire les concepts et principes fondamentales pour la gestion et développement des *logiciels de recherche*, avec un focus sur la reproductibilité et l'ouverture de ces artefacts.
+
+::: aside
+Le matériel est basée partiellement sur le Guide : *Gérer et ouvrir ses codes et logiciels selon les principes FAIR*. Pasche, E. et Delamadeleine, C. HES-SO. 2025 [@Pasche2025]. 
+:::
+
+
+## Réutilisation des logiciels 
+
+Les logiciels de recherche sont essentiels pour permettre la **reproductibilité** des résultats publiés dans des articles scientifiques. 
+
+::: {.columns}
+::: {.column}
+Cette reproductibilité est possible si le logiciel est peut être trouvé, installé et réutilisé.
+
+
+:::
+::: {.column}
+
+![](images/fair.jpg)
+
+:::
+:::
+
+Pour qu'un logiciel de recherche soit réutilisable, il est important de *planifier* toutes les étapes du cycle de vie.
+
+![](images/software-lifecycle.png){width="50%" fig-align="center"}
+
+## Planification 
+
+Quel outil pour planifier mon logiciel ?
+
+![Cycle de vie des logiciels de recherche[@guy_courbebaisse_2023_8324828]](images/software-lifecycle.png){fig-align="center"}
+
+## SMP : Software Management Plan
+
+
+::: {.callout-note title="C'est quoi un SMP ?" collapse="false"}
+Un SMP décrit comment un logiciel de recherche sera développé et maintenu 
+tout au long du cycle de vie. 
+:::
+
+Un DMP répond à des questions fondamentales pour un logiciel :
+
+::: {.columns}
+
+::: {.column}
+ * À quoi sert-il ?
+ * À qui s'adresse-t-il ?
+ * Quels sont ses dépendances ?
+:::
+
+::: {.column}
+ * De quelles ressources a-t-il besoin ?
+ * Qui en est responsable ?
+ * Combien de temps sera-t-il disponible ?
+:::
+
+:::
+
+## SMP : Software Management Plan
+
+::: {.columns}
+::: {.column}
+En répondant à ces questions, le SMP aide à :
+
+ * Spécifier le but du logiciel
+ * Planifier les ressources pour le développement 
+ * Définir les responsabilités
+ * Expliciter les choix techniques
+ * Structurer le processus de développement
+:::
+
+:::{.column}
+[![Guide pratique pour les *SMP*[@martinez_ortiz_2023_7589725] ](images/smp.png)](https://doi.org/10.5281/zenodo.7038280)
+:::
+:::
+Le SMP aide fondamentalement à implémenter les principes **FAIR**
+
+
+::: {.notes}
+Son 
+objectif est d’assurer que le logiciel réponde aux 
+besoins scientifiques du projet tout en restant 
+utilisable et fiable sur le long terme. Le SMP est 
+un outil de gestion qui permet également de 
+planifier l’implémentation des principes FAIR.
+:::
+
+## SMP : Questionnaire guidé
+
+Un outil pour faciliter l'élaboration du SMP : [smp.research.software](https://smp.research.software/)
+
+::: {.columns}
+::: {.column}
+[![SMP Decision Tree](images/smp-tool.png)](https://smp.research.software/)
+:::
+::: {.column}
+
+L'outil est divisé en 2 sections:
+
+  * **Scope** : pour indiquer les utilisateurs, réutilisation et accès envisagé pour le logiciel
+
+  * **Gestion du logiciel** : pour expliciter des détails des auteurs, propriété, licences, documentation, maintenance, support, qualité, risques, etc.
+
+L'outil permet de générer un document SMP basé sur les réponses.
+:::
+:::
+
+## SMP : Scope du logiciel
+
+::: {.callout-note title="Qu'est-ce que le Scope ?" collapse="false"}
+Il indique le context général du logiciel, en répondant à quatre aspects : accessibilité, réutilisation, utilisateurs, et communauté. 
+:::
+
+::: {.columns}
+::: {.column width="45%"}
+ 1. Ce logiciel sera-t-il accessible publiquement ?
+    - [Accessible sous quels conditions. Si non il faut expliquer pourquoi.]{.font-mid}
+ 2. Ce logiciel sera-t-il réutilisé ?
+    - [Utilisation au delà de son but initial, plus longue durée]{.font-mid}
+:::
+
+::: {.column width="55%"}
+ 3. Qui seront les utilisateurs de ce logiciel ?
+    - [Utilisé par d'autres chercheurs, même modifié ou intégré dans le futur.]{.font-mid}
+
+ 4. Existe-t-il une communauté autour de ce logiciel ?
+    - [Peut impliquer du support, formation, et maintenance long-terme.]{.font-mid}
+
+:::
+:::
+
+
+## SMP : Gestion du logiciel
+
+Le reste du SMP devra inclure des détails sur les aspect suivants:
+
+::: {.columns}
+::: {.column}
+  * Auteurs du logiciel
+  * Propriété intellectuelle
+  * Contexte, projet de recherche
+  * Citation du logiciel
+  * Gestion des versions
+  * Licence d'utilisation
+  * Documentation
+:::
+::: {.column}
+  * Maintenance
+  * Durabilité du logiciel
+  * Support à long terme
+  * Contrôle de qualité
+  * Distribution du logiciel
+  * Gestion des risques
+  * Data management plan
+:::
+:::
+
+## Développement  
+
+Quels considérations pour développer mon logiciel ?
+
+![Cycle de vie des logiciels de recherche[@guy_courbebaisse_2023_8324828]](images/software-lifecycle.png){fig-align="center"}
+
+## Développement  
+
+Cette étape n'est pas limité seulement à l'écriture du code. 
+Il est aussi important de considérer :
+
+ * Organisation
+
+ * Conception / Codage
+
+ * Révision / tests
+
+ * Intégration et livraison
+
+
+## Organisation: réutilisation de code
+
+Avant et durant le développement il est important de vérifier si d'autres logiciels ou librairies existantes répondent total ou partiellement aux besoins du projet.
+
+:::{.columns}
+:::{.column}
+Sources à consulter :
+
+ * Forges généralistes, ex: [GitHub](https://github.com/), [GitLab](https://gitlab.com/).
+ 
+ * Dépôts généralistes, ex: [Zenodo](https://zenodo.org/) 
+
+ * Archives de logiciels, ex: [Software Heritage](https://archive.softwareheritage.org/).
+ 
+ * Catalogues spécialisés, ex:  
+[Logiciels libres de la recherche 
+académique](https://logiciels.catalogue-esr.fr/list), [Research Software Directory](https://research-software-directory.org/).
+:::
+:::{.column}
+
+::: {.r-stack}
+![](images/zenodo-soft.png){.fragment}
+
+![](images/rsd-soft.png){.fragment}
+:::
+:::
+:::
+
+:::{.notes}
+Avant même d’écrire une ligne de code, il est 
+recommandé de vérifier si des logiciels ou 
+portions de code répondent déjà aux besoins  
+du projet. Cela présente plusieurs avantages :
+∙ Gagner du temps et éviter de réécrire des 
+solutions déjà disponibles .
+∙ S’appuyer sur des outils fiables, bien conçus 
+et maintenus .
+∙ Améliorer la comparabilité des résultats.
+∙ Favoriser une recherche éthique et durable 
+en limitant la duplication des efforts
+
+Pour vérifier si des logiciels ou portions de 
+code existent, plusieurs sources peuvent être 
+consultées :
+∙ Forges logicielles généralistes telles que 
+GitHub, GitLab.
+∙ Dépôts généralistes de recherche tels que 
+Zenodo.
+∙ Archive dédiée à l’archivage des codes et 
+logiciels telle que Software Heritage 
+∙ Catalogues spécialisés dans les logiciels 
+libres pour la recherche tels que le 
+Catalogue des logiciels libres de la recherche 
+académique  ou le Research Software 
+Directory .
+
+:::
+
+
+## Plateformes et organisation
+
+Avant de coder, il est important de décider sur quelle plateforme le code sera géré.
+
+::: {.columns}
+::: {.column}
+Le code est souvent hébergé sur des forges comme [Github](https://github.com), [Gitea](https://gitea.com), [Gitlab](https://gitlab.com) ou [Bitbucket](https://bitbucket.org/), avec les avantages suivants:
+
+::: {.font-mid}
+ * Collaboration : mécanismes intégrés pour le développement en équipe
+ * Versioning : gestion intégré des versions de code
+ * Automatisation : gestion continue d'intégration et livraison
+ * Publication : ouverture facilitée du code 
+ * Gestion projet : intégration de gestion des tâche et issues.
+:::
+:::
+
+:::{.column}
+
+![Exemple de projet Gitlab.](images/gitlab-sample.png)
+:::
+:::
+
+Les forges peuvent aussi être installés en local, sous certaines conditions.
+
+::: {.notes}
+Utiliser un système de contrôle de versions 
+Dès le début du projet, il est recommandé 
+d’utiliser un système de contrôle de versions 
+comme CVS, Git, Mercurial ou Subversion pour 
+permettre de suivre les modifications, collaborer 
+efficacement et assurer la reproductibilité. Pour 
+exploiter pleinement ces outils, le code est 
+généralement hébergé sur une forge logicielle, 
+telle que Bitbucket, Gitea, GitHub ou GitLab.
+
+
+   Point d’attention    
+Ces forges logicielles ne garantissent pas 
+la conservation à long terme. Certaines 
+ont déjà disparu « comme ce fut le cas de 
+Google Code et Gitorious en 2015 et d’une 
+partie de BitBucket en 2020 »19.  Il est 
+donc recommandé de privilégier les forges 
+gérées par des institutions publiques ou 
+d’archiver les versions stables dans des 
+dépôts comme Zenodo dont l’archivage des 
+versions déposées se fait automatiquement 
+via Software Heritage, garantissant ainsi la 
+conservation à long terme.
+:::
+
+## Gestion des versions
+
+::: {.callout-note title="Système de contrôle de versions"}
+Organise et consigne les *modifications* apportées à un ou plusieurs fichiers au fil du temps, permettant de revenir sur des *versions* spécifiques.
+:::
+
+::: {.columns}
+::: {.column}
+Un logiciel est une collection de fichiers :
+
+ * Fichiers de code
+ * Documentation
+ * Fichiers de configuration
+ * Fichiers de déploiement
+:::
+:::{.column}
+
+{{< video https://vimeo.com/41381741?fl=pl&fe=sh
+    title="What is git?"
+    start="0"
+    width="100%" 
+>}}
+
+:::
+:::
+Ces fichier sont stockés et gérés avec un système de contrôle de versions comme **[git](https://git-scm.com/)**.
+
+[![](images/git-logo.png){fig-align="center" width="150"}](https://git-scm.com/)
+
+
+
+
+::: aside
+Pour aller plus loin: une [présentation dédiée](https://crsuzh.pages.uzh.ch/os-edu-catalogue/bundles/version_control) au contrôle de versions préparé par l'Université de Zurich
+:::
+
+## Gestion des versions : commit
+
+Un « commit » est une modification isolée du code, qui est l'unité minimale pour constituer une version du logiciel.
+
+::: {.columns}
+::: {.column}
+Métadonnées du commit:
+
+::: {.font-mid}
+ * message de commit,
+ * horodatage,
+ * auteur du commit,
+ * hachage/identifiant, etc.
+:::
+
+Différents types/tailles de commit :
+
+::: {.font-mid}
+ * modification/addition d'une ligne de code
+ * modification de plusieurs fichiers
+ * suppression d'un fichier de code 
+ * déplacement de fichiers, etc.
+:::
+:::
+
+:::{.column}
+![](images/commit.png)
+:::
+:::
+
+::: {.notes}
+ -  Rédiger des messages clairs et structurés 
+Un standard comme Conventional Commits 
+permet de structurer les messages selon le 
+type de modification (p. ex., docs: ; feat : ; 
+fix:), ce qui facilite la lecture de l’historique.
+
+ - Différencier commits et versions officielles 
+Tous les commits ne sont pas des versions 
+stables, on peut identifier les versions 
+officielles via des tags Git. 
+:::
+
+## Gestion des versions : conventions
+
+Pour assurer le suivi des versions (stables) on utilise des conventions, ou systèmes de règles de versioning, comme :
+
+ * [SemVer](https://semver.org/lang/fr/) : gestion sémantique de version
+
+ * [CalVer](https://calver.org/) : gestion de version basée sur calendrier
+
+
+## Gestion des versions : SemVer
+
+Une version d'un logiciel nommé avec SemVer a le format:
+
+`MAJOR.MINOR.PATCH`
+
+On incrémente chacun de ces numéros comme suit:
+
+ * `MAJOR` : quand il y a des changements non rétrocompatibles
+
+ * `MINOR` : quand il ya des ajout de fonctionnalités rétrocompatibles
+
+ * `PATCH` : quand il y a des corrections d'anomalies rétrocompatibles
+
+::: {.columns}
+:::{.column}
+
+**Avantages**
+
+ * Largement utilisé
+ * Indique maturité, ex : `0.2.1` vs. `6.3.2`
+ * Libeller des versions stables
+ * Maintenance de versions anciennes avec patches
+ * Versions `MAJOR` comme milestones
+
+:::
+:::{.column}
+
+**Inconvénients**
+
+ * Indique pas de "fraîcheur"/récence 
+ * Notion temporelle manquante
+ * Sauts arbitraires de versions
+ * Focus sur les increments 
+
+:::
+:::
+
+
+
+
+## Gestion des versions : CalVer
+
+Une version d'un logiciel nommé avec CalVer suit le format:
+
+ * `YYYY` ou `YY`: année, ex : 2006, 06 
+ * `MM` ou `0M` : mois, ex : 06, 03, 7
+ * `WW` ou `0W` : semaine,  ex: 15, 33
+ * `DD`` ou `0D` : jour, ex : 01, 12, 31,
+
+::: {.columns}
+:::{.column}
+
+**Avantages**
+
+ * Indique "fraîcheur"
+ * Notions temporelle, récence
+ * Pas de focus sur les increments
+
+:::
+
+:::{.column}
+
+**Inconvénients**
+
+ * Indique pas la maturité 
+ * Manque notion de rétrocompatibilité
+
+:::
+:::
+
+## Gestion des versons : Changelog
+
+::: {.callout-note title="Qu'est-ce que le Changelog"}
+
+Un journal lisible par l'utilisateur qui résume les modifications de chaque nouvelle version.
+:::
+
+::: {.columns}
+::: {.column}
+
+![Exemple de Changelog.](images/changelog.png)
+:::
+
+::: {.column}
+
+ * Documente toutes les modifications d'une version
+ * Regroupe les **commits** de cette version
+ * Annonce potentielles incompatibilités
+ * Peut être utilisé pour générer un DOI
+
+:::
+:::
+
+
+
+## Code : Langages de programmation
+
+Les fichiers de code constituent le noyau du logiciel, et sont écris avec un langage de programmation.
+
+Le choix du langage est influencé par :
+ 
+ * Les besoins et spécificités du projet
+ * Les préférences et expertise de l'équipe
+ * Des dépendances ou code existant
+ * Adoption et communauté
+ 
+Une grande partie des langages de programmation les plus utilisés dans la communauté scientifique sont ouverts, ex :
+
+ * Python
+ * Java
+ * R 
+ * JavaScript
+ * PHP
+ * C#
+ * Rust
+
+Bien que ces langages soient open source, des frameworks et plateformes propriétaires et/ou payantes sont aussi souvent proposés pour fournir des fonctionnalités spécifiques.
+
+::: {.notes} 
+
+Pour assurer la pérennité et la réutilisation  
+d’un code ou logiciel, il est recommandé  
+d’utiliser des langages ouverts, qui ne nécessitent 
+pas de licence propriétaire et qui sont largement 
+adoptés par la communauté scientifique. 
+Toutefois, dans ces langages, certaines 
+bibliothèques peuvent être propriétaires ou 
+distribuées via des dépôts privés, limitant leur 
+accessibilité et leur réutilisation dans un 
+contexte de recherche, par exemple, OpenEye 
+pour la chimie computationnelle ou PySimpleGUI 
+pour Python.
+Exemples de langages de programmation 
+ouverts : Java ; JavaScript ; Python ; Perl ; R.
+
+**Formats de données**
+
+Choisir des formats de données ouverts garantit 
+que les fichiers produits ou utilisés par le code 
+ou logiciel restent accessibles et exploitables 
+sur le long terme, sans dépendre de logiciels 
+propriétaires ou de versions spécifiques. Ces 
+formats favorisent l’interopérabilité entre outils  
+et facilitent le partage, la réutilisation et 
+l’archivage des données. 
+Exemples de formats ouverts :  
+CSV ; FLAC ; JSON ; TXT ; WAV ; XML.
+
+:::
+
+## Lisibilité et bonnes pratiques de code
+
+Chaque langage de programmation compte avec ses propres bonnes pratiques de lisibilité et accessibilité de code, ex :
+
+  * **Python** : [Python style guide](https://www.python.org/dev/peps/pep-0008/), [Flake8](https://flake8.pycqa.org/)
+  * **C++** : [Google C++ style](https://google.github.io/styleguide/cppguide.html), [cpplint](https://github.com/cpplint/cpplint), [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html), [ArtisticSytle](http://astyle.sourceforge.net/)
+
+  * **JS** : [Prettier](https://prettier.io/), [ESLint](https://eslint.org/)
+
+  * **Perl** : [Perl style guide](https://perldoc.perl.org/), [Perltidy](http://perltidy.sourceforge.net/)
+
+ - **Ruby** : [Ruby style guide](https://rubystyle.guide/), [RuboCop](https://rubocop.org/) 
+
+
+::: {.notes}
+Tous les codes ayant contribué à la production 
+de résultats scientifiques méritent d’être 
+partagés, même s’ils ne sont pas parfaits : la 
+transparence et la reproductibilité priment sur 
+la propreté du code. Cependant, il est essentiel 
+de développer un code lisible et bien structuré 
+dès le début. Si nécessaire, le code peut être 
+refactoré à la fin pour améliorer sa lisibilité, 
+sa cohérence et sa conformité aux bonnes 
+pratiques avant sa diffusion. Pour rendre le 
+code plus lisible et accessible, il est conseillé 
+de suivre les conventions de style et les bonnes 
+pratiques propres au langage utilisé, dont voici 
+ci-dessous quelques exemples (Tab.2)
+
+ 
+ Des outils automatiques peuvent aider à 
+appliquer ces standards : 
+∙ Linters : vérifient que le code respecte le 
+guide de style et signalent les erreurs et 
+incohérences (exemple : ESLint, Flake8).
+∙ Formatteurs : appliquent automatiquement 
+le style recommandé sur le code (exemple : 
+ClangFormat, Prettier). 
+:::
+
+
+## Gestion des dépendances
+
+::: {.callout-note title="Qu'est-ce que des dépendances ?"}
+Des *bibliothèques* ("libraries") ou outils externes nécessaires au fonctionnement du logiciel. 
+:::
+
+Il est important de spécifier quelles sont les dépendances d'un logiciel afin qu'il puisse être vraiment installé et réutilisé, y compris la **version**.
+
+Chaque langage de programmation a sa propre façon de gérer et documenter ses dépendances. 
+
+## Gestion des dépendances : Python
+
+::: {.columns}
+::: {.column}
+ * En **Python** un fichier `requirements.txt` est utilisé pour pour lister les packages nécessaires
+
+ * Chaque bibliothèque et sa version est indiquée.
+
+ * Des outils comme Conda ou uv permettent de créer des environnements reproductibles gérer les versions de ces dépendances.
+:::
+::: {.column}
+![Exemple de fichier requirements.txt](images/requirements.png){width="80%"}
+:::
+:::
+
+
+## Gestion des dépendances : JavaScript
+
+
+::: {.columns}
+::: {.column}
+ * En **JavaScript** ou **TypeScript** un fichier `package.json` est utilisé pour pour lister les dépendances et scripts nécessaires
+:::
+::: {.column}
+![Exemple de fichier `package.json`](images/package-json.png){width="80%"}
+:::
+:::
+
+
+## Gestion des dépendances : R
+
+::: {.columns}
+::: {.column}
+ * En **R** un fichier `DESCRIPTION` est utilisé pour pour lister les packages nécessaires ainsi que d'autres données de config
+
+ * `renv.lock` permet de figer un environnement de développement
+
+:::
+::: {.column}
+![Exemple de fichier requirements.txt](images/description.png){width="80%"}
+:::
+:::
+
+## Documentation du logiciel
+
+La documentation est essentielle pour comprendre, installer, ou utiliser un logiciel. 
+
+Sans être nécessairement exhaustive, ell doit être lisible et claire. On peut considérer 3 niveaux :
+
+::: {.columns}
+::: {.column width="30%" }
+**Fichier README**
+
+Vue d’ensemble et instructions principales
+:::
+::: {.column width="30%"}
+**Tutoriels et exemples**
+
+Cas d’usage concrets pour guider la prise  
+en main.
+:::
+::: {.column width="30%"}
+**Documentation du code** 
+
+Commentaires et standards propres  
+au langage. 
+:::
+:::
+
+:::{.notes}
+Une bonne documentation permet à d’autres (et 
+à soi-même) de comprendre, installer, utiliser et 
+éventuellement modifier un code ou logiciel. Elle 
+n’a pas besoin d’être exhaustive, mais elle doit 
+être claire, lisible pour les humains, et contenir 
+les informations essentielles.
+:::
+
+
+## Documentation : README
+
+::: {.callout-note title="Qu'est-ce qu'un fichier README ?"}
+Il est le point d’entrée principal du logiciel et inclut la description et informations essentielles pour le réutiliser.
+:::
+
+:::{.columns}
+:::{.column .font-mid}
+
+  * Rédigé en texte structuré, ex : [Markdown](https://www.markdownguide.org/)  
+  * Inclut généralement[@turing_open_source]:
+      - Nom et objectif
+      - Instructions d'installation 
+      - Instructions pour démarrer
+      - Version
+      - Auteurs/contributeurs
+      - Licence
+      - Lines vers tutoriels/documentation supplémentaire 
+:::
+
+:::{.column}
+![Exemple de fichier README](images/readme.png)
+:::
+:::
+
+::: aside
+  - Modèles de README : [Make a README](https://www.makeareadme.com/), [Modèle EPFL](https://go.epfl.ch/rdm-readme-template)
+
+  - Exemples : [Awesome README](https://github.com/matiassingers/awesome-readme?tab=readme-ov-file)
+:::
+
+:::{.notes}
+Même si 
+le code est simple ou provisoire, un « README » 
+bien rédigé augmente considérablement les 
+chances de réutilisation. Il est rédigé en texte 
+structuré (souvent en Markdown).  
+:::
+
+## Documentation : Exemples et tutoriels
+
+Des exemples d'usage et tutoriels aident à mieux comprendre comment utiliser le logiciel.
+
+::: {.columns}
+::: {.column}
+
+Différentes alternatives :
+
+  * Tutoriel avec les fonctionnalités principales, ex: *Getting started*
+  * Un ensemble d'exemples avec du code commenté.
+  * Du code interactif pour expérimenter avec le logiciel (e.g. notebooks [Jupyter](https://jupyter.org/))
+:::
+
+:::{.column}
+![Exemple de tutoriels [Toast UI](https://nhn.github.io/tui.editor/)](images/tutoriel.png)
+:::
+:::
+
+
+::: {.notes}
+Au-delà des instructions d’exécution, fournir des 
+exemples d’usage concrets est un atout majeur 
+pour la réutilisation. Ces exemples aident à 
+comprendre les cas d’application réels du code 
+et favorisent son adoption. Ils peuvent prendre 
+différentes formes :
+∙ Un notebook (p. ex., Jupyter) illustrant un 
+cas d’usage.
+∙ Un tutoriel rapide montrant l’enchaînement 
+des principales fonctionnalités.
+∙ Un dossier « Exemples » avec des scripts 
+commentés.
+:::
+
+## Documentation : code
+
+::: {.columns}
+
+::: {.column}
+
+Le code du logiciel doit être documenté afin de rester 
+compréhensible et maintenable sur le long terme. 
+
+  * Chaque langage de programmation a ses propres standards de documentation, ex : Python [docstrings](https://peps.python.org/pep-0257/) ou JavaScript [JSDoc](https://jsdoc.app/)  
+  * La doc du code facilite la réutilisation et modification par d'autres développeurs.
+  * Permet de générer automatiquement une documentation structurée, ex : [Doxygen](https://www.doxygen.n), etc.
+:::
+
+:::{.column}
+![Exemple de commentaire en Python [Projet Pandas](https://github.com/pandas-dev/pandas)](images/comment.png)
+
+:::
+:::
+
+
+## Documenter les auteur·es
+
+Il est important de documenter qui a créé ou contribué à un logiciel, tout comme pour une publication.
+
+
+:::{.columns}
+
+:::{.column}
+  * Les auteurs d'un logiciel sont généralement cités dans le fichier `README`, ou bien dans un un fichier annexe `AUTHORS`.
+  * Des informations connexes comme affiliation ou rôle peuvent être incluses
+  * Les contributeurs sont listés automatiquement sur le forge, avec l'historique de leurs `commits`
+:::
+
+:::{.column}
+![Exemple de contributeurs et leurs commits en Github](images/contributors.png)
+:::
+:::
+
+
+::: {.notes}
+Il est recommandé d’indiquer les personnes 
+ayant créé ou contribué au code ou logiciel, 
+ainsi que leurs rôles. Contrairement aux 
+publications, les auteur·es d’un code ou logiciel 
+ne sont pas toujours faciles à identifier pour 
+les utilisateur·trices, d’où l’importance de cette 
+documentation. Ces informations sont souvent 
+regroupées dans un fichier « AUTHORS », placé 
+à la racine du projet. Comme le « README », ce 
+fichier est généralement un fichier texte simple, 
+souvent au format Markdown. Il peut inclure les 
+noms, affiliations, rôles principaux et contacts 
+éventuels. L’usage d’adresses personnelles ou 
+de comptes privés est à éviter, afin de garantir 
+la visibilité institutionnelle, de respecter la 
+confidentialité et les droits d’exploitation de 
+l’institut ou de l’employeur·euse.
+:::
+
+## Évaluer la reproductibilité  
+
+Le degré de reproductibilité peut varier significativement d'un logiciel de recherche à un autre.
+
+Différents outils existent pour aider à la vérification:
+
+  * [Badges ACM](https://www.acm.org/publications/artifacts) :
+  Délivrés par l’ACM lors de publications en conférences ou journaux, 
+
+  * [CODECHECK](https://codecheck.org.uk/) :
+  Vérification de la capacité à reproduire les résultats d’un 
+  article. 
+  * [ReproHack](https://www.reprohack.org/) :
+  Initiative communautaire visant à tester 
+    la reproductibilité d’articles scientifiques 
+    à partir du code et des données fournies. 
+  * Research Software [Quality Toolkit](https://everse.software/RSQKit/)
+
+
+
+
+## Protection des donnés
+
+  * Il est important de vérifier que le code ne contient pas de données personnelles.
+
+  * Utiliser des données synthétiques si nécessaire avec la distribution de code.
+
+  * Éviter de stocker des mots de passe avec le code
+
+  * Éviter de stocker des informations de configuration locales (ex: adresses IP locales, addresses de fichiers locales, etc.)
+
+
+:::{.notes}
+En cas de traitement de données personnelles, 
+certaines mesures techniques et organisa
+tionnelles sont à mettre en place telles que 
+: 
+∙ Chiffrer les fichiers contenant des données 
+personnelles, par exemple avec Git-crypt  
+(à valider avec votre service informatique) ;
+∙ Conserver les mots de passe en dehors  
+du dépôt/forge20. https://www.cnil.fr/fr/gerer-son-code-source
+Bonnes pratiques
+∙ En cas de traitement de données 
+personnelles, prendre contact avec les 
+services juridique et/ou informatique  
+de votre haute école afin de connaître 
+l’ensemble des mesures à mettre en place
+:::
+
+
+## References

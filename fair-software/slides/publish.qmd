@@ -1,0 +1,506 @@
+---
+title: "Publier et ouvrir des logiciels de recherche"
+from: markdown+emoji
+image: images/fair-code.png
+subtitle: "Formation et guide pour l'ouverture et publication des logiciels de recherche"
+author:      
+  - name: "Jean-Paul Calbimonte"
+    orcid: 0000-0002-0364-6945
+    affiliations: 
+      - name: HEG Genève, HES-SO Haute École Spécialisée de Suisse Occidentale
+        city: Geneva
+        url: https://hes-so.ch
+    institute:
+    - name: HEG Genève, HES-SO Haute École Spécialisée de Suisse Occidentale
+      city: Geneva
+      url: https://hes-so.ch
+  - name: "Constance Delamadelaine"
+    affiliations: 
+      - name: Responsable Open Research Data, HES-SO Haute École Spécialisée de Suisse Occidentale
+        city: Delémont 
+        url: https://hes-so.ch
+license: "CC BY"
+funding: swissuniversities 
+abstract: >
+  Cette formation est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 2025. 
+categories: 
+  - Formation
+format:
+  revealjs:   
+    logo: images/hes-so-white.png
+    background-image: images/hes-so-back.png
+    width: 1500
+    height: 900
+    theme: [dracula,assets/styles.scss]
+    embed-resources: true
+    menu: true
+    pdf: true
+    navigation-mode: linear 
+    controls: true    
+    #smaller: true
+    auto-stretch: false    
+    progress: true
+    slide-number: true
+    footer: "HES-SO University of Applied Sciences and Arts Western Switzerland"
+    css: [assets/webex.css]
+    include-after-body: [assets/webex.js]
+    min-scale: 0.5
+    max-scale: 2
+    link-external-icon: false
+    link-external-newwindow: true
+    title-slide-attributes: 
+      data-background-size: 20%
+      data-background-image: images/hes-so-white.png
+      data-background-position: 50% 2%
+bibliography: references.bib 
+csl: assets/nature.csl
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+library(webexercises)
+```
+
+```{r, echo = FALSE, results='asis'}
+# Uncomment to change widget colours:
+#style_widgets(incorrect = "goldenrod", correct = "purple", highlight = "firebrick")
+```
+
+
+## Introduction
+
+Cette formation vise à introduire les concepts et principes fondamentales pour l'ouverture et publication des *logiciels de recherche*, avec un focus sur la reproductibilité et l'ouverture de ces artefacts.
+
+Responsable projet: Constance Delamadelaine
+
+::: aside
+Le matériel est basée partiellement sur le Guide : *Gérer et ouvrir ses codes et logiciels selon les principes FAIR*. Pasche, E. et Delamadeleine, C. HES-SO. 2025 [@Pasche2025]. 
+
+Projet financé par [swissuniversities](https://www.swissuniversities.ch/) et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026
+:::
+
+
+## Logiciels de recherche : publication et ouverture
+
+Un logiciel qui est déjà prêt à être utilisé peut être publié, afin qu'il soit disponible pour installation et réutilisation.
+
+Plusieurs *versions* d'un logiciel peuvent être publiées, ce qui montre la nature *évolutive* du software.
+
+Mais avant de publier, il faut examiner ce qui va être distribué. S'agit-il d'un :
+ * Script ?
+ * Notebook ?
+ * Bibliothèque (*library*) ?
+ * Package ?
+ * Application ?
+ * Image (container)?
+
+ Ces différents options dénotent le type de **distribution** du logiciel, comme on verra ensuite.
+
+## Distribution : Scripts
+
+::: {.columns}
+::: {.column}
+
+Un des artifacts de code ou logiciel le plus simples est un script :
+  * Souvent un fichier code 
+  * Est exécuté de manière interactive 
+  * Utilise des libraries (bibliothèques)
+  * Inputs fournis par l'utilisateur
+  * Outputs et erreurs gérés par l'utilisateur
+
+Uns script est distribué comme un fichier code avec une documentation minimal pour l'exécuter. 
+Souvent utilisé pour :
+  * reproduire des experiments 
+  * générer les graphiques d'un article
+  * automatiser le nettoyage d'un dataset
+  * exécuter des workflows scientifiques
+  * etc.
+:::
+
+:::{.column}
+![Exemple d'un script Python,](images/python-script.png)
+:::
+:::
+
+## Distribution : Bibliothèques (libraries)
+
+::: {.callout-note title="Bibliothèque (library)"}
+Une *bibliothèque* est un ensemble de fonctions et routines, déjà compilées et réutilisables par des programmes tiers.
+:::
+
+::: {.columns}
+::: {.column}
+Quand une partie du code a le potentiel à être réutilisé par d'autres logiciels, il convient de le distribuer comme une bibliothèque (*library*). Elles se caractérisent par :
+  * fournir des fonctionnalités prêtes à utiliser
+  * fournir des options d'input/output
+  * avoir une interface de programmation (API)
+  * gérer des exceptions
+:::
+:::{.column}
+![Exemple de la bibliothèque CDK-pywrapper en Python](images/library-cdk.png)
+:::
+:::
+
+  
+## Distribution : Packages
+
+::: {.callout-note title="Packages (paquets)"}
+Un paquet (*package*) comprend les fichiers de code compilé et exécutable, dépendances, documentation et procédures nécessaires pour l'installation d'un logiciel.
+:::
+
+:::{.columns}
+:::{.column}
+Caractéristiques d'un package : 
+
+  * un *bundle* contenant les fichiers du logiciel
+  * destiné à la distribution
+  * reference aux dépendances 
+  * contient les métadonnées
+  * listé dans un index de packages (ex: PyPI, CRAN)
+  * installable avec un package manager (ex: pip, uv)
+:::
+::: {.column}
+![PyPI](images/pypi.png)
+![CRAN](images/cran.png)
+![Maven](images/maven.png)
+:::
+:::
+
+## Distribution : Images
+
+::: {.columns}
+::: {.column}
+Une image de container (ex: Docker) est un fichier contenant un ensemble de logiciels avec toutes les dépendances y compris le système d'exploitation.
+
+Une image peut permettre de reproduire l'environnement d'exécution et les résultats d'un experiment.
+
+Des images peuvent être publiées dans un index d'images comme DockerHub. 
+:::
+
+::: {.column}
+![DockerHub](images/dockerhub.png)
+:::
+:::
+
+
+## Ouverture du code ou logiciel
+
+L'ouverture d'un code ou logiciel de recherche présente plusieurs avantages:
+
+  * permet la réutilisation 
+  * améliore la visibilité et accessibilité
+  * facilite la reproductibilité
+  * favorise la transparence
+  * améliore la traçabilité 
+
+Pour l'ouverture, il est important de gérer les versions et releases, les métadonnées, les licences, et les dépôts à utiliser.
+
+::: {.notes}
+
+   
+:::
+
+## Gestion des métadonnées
+
+::: {.columns}
+::: {.column}
+Des métadonnées clairs et standardisés facilitent la découverte et réutilisation. Exemples de formats :
+
+  * [Citation File Format](https://citation-file-format.github.io/)
+  * [CodeMeta](https://codemeta.github.io/)
+
+Ces fichiers peuvent être placés dans le repository, et sont compatibles avec Github, Zenodo, Zotero, etc.
+
+
+
+:::
+::: {.column}
+Par exemple, en Zenodo il est possible de visualiser ainsi qu'exporter la citation en Codemeta et Citation File Format, parmi d'autres.
+
+![Exemple de citation Zenodo](images/zenodo-citation.png)
+:::
+:::
+
+
+
+## Métadonnées : CodeMeta
+
+::: {.columns}
+::: {.column}
+[CodeMeta](codemeta.json) permet de représenter les métadonnées d'un logiciel 
+dans le format [JSON-LD](https://json-ld.org/), de manière interopérable et lisible par machine.
+
+Le fichier structure les informations principales:
+
+  * titre
+  * auteur·es
+  * affiliation
+  * langage
+  * dépendances
+  * version
+  * licence
+  * etc. 
+
+Outil de génération de CodeMeta: [CodeMeta Generator](https://codemeta.github.io/codemeta-generator/) 
+:::
+
+::: {.column}
+Exemple de fichier CodeMeta.
+```{.json}
+{
+    "@context": "https://w3id.org/codemeta/3.0",
+    "@type": [
+        "SoftwareSourceCode",
+        "SoftwareApplication"
+    ],
+    "author": [
+        { "affiliation": {
+                "name": "UNIL",
+                "@type": "Organization"
+            },
+            "familyName": "Tataroglu",
+            "givenName": "Gözde",
+            "@id": "_:author_1",
+            "@type": "Person"
+        }
+    ],
+    "codeRepository": "https://github.com/aislab-hevs/STKGNN",
+    "dateCreated": "2025-08-23",
+    "dateModified": "2025-12-04",
+    "datePublished": "2026-10-28",
+    "description": " Scalable Spatio-Temporal Knowledge Graph Reasoning for Activity Recognition",
+    "downloadUrl": "https://github.com/aislab-hevs/STKGNN/releases",
+    "license": "https://spdx.org/licenses/MIT",
+    "name": "STKGNN",
+    "programmingLanguage": "Jupyter Notebook",
+    "releaseNotes": "Code and tools for STKGNN",
+    "runtimePlatform": "Conda",
+    "version": "v1.0.0",
+    "issueTracker": "https://api.github.com/repos/aislab-hevs/STKGNN/issues"
+}
+```
+:::
+:::
+
+
+## Citation File Format :
+
+::: {.columns}
+::: {.column}
+Le format [CFF](https://citation-file-format.github.io/) 
+permet de décrire un logiciel el permettre les citations standardisés.
+
+  * un fichier `CFF` utilise le format `YAML`
+  * les métadonnées principaux y sont structurés (titre, auteurs, version, etc.) 
+  * compatible avec Github (détecte automatiquement)
+  * compatible avec Zenodo (enrichissement des métadonnées)
+
+Outil de génération de CFF: [CFFInit](https://citation-file-format.github.io/cff-initializer-javascript/#/)
+:::
+::: {.column}
+```{.yaml}
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Druskat
+    given-names: Stephan
+    orcid: https://orcid.org/1234-5678-9101-1121
+title: "My Research Software"
+version: 2.0.4
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.1234
+date-released: 2021-08-11
+``` 
+Exemple d'un fichier `CITATION.cff`
+:::
+:::
+
+
+
+
+## Citations et dépendances 
+
+Il est important de referencer et citer *explicitement* d'autres logiciels et bibliothèques ou autres ressources utilisés.
+
+Ces détails peuvent être notés dans le fichier `README` ou bien les fichiers de métadonnées associés. Il est important de mentionner :
+
+  * Les créateurs
+  * Le nom du logiciel/données et version.
+  * La date de publication/release
+  * Le dépôt ou repository où la ressource est disponible
+  * L'identifiant DOI, URL ou URI
+
+
+
+## Licences de code et logiciels
+
+Le fait de mettre un logiciel en ligne, **sans licence**, ne le rend pas réutilisable librement.
+
+Au contraire, ni l'usage ni la modification ou partage ne sot autorisés sans une licence qui indique le contraire.
+
+Le choix de la licence peut être influencé par :
+  
+  * les licences des dépendances 
+  * engagements avec des partenaires
+  * contrats de propriété intellectuelle 
+  * directives des bailleurs de fonds
+  * directives des hautes écoles
+  * potentielle réutilisation industrielle
+
+::: {.notes}
+Publier un code ou un logiciel sans licence 
+revient, en pratique, à en restreindre l’usage. 
+Personne n’a légalement le droit de l’utiliser,  
+de le modifier ou de le partager. Pour permettre 
+la réutilisation, il est donc essentiel d’ajouter 
+une licence. Le choix de la licence peut être 
+influencé par les directives internes de la haute 
+école, les accords avec des partenaires, ou les 
+dépendances utilisées, et représente souvent  
+un compromis entre ces contraintes.
+:::
+
+## Licences ouvertes
+
+Les deux principaux types de licences ouvertes sont :
+
+  * **Licences permissives** : 
+    - flexibles pour la réutilisation et modification 
+    - applicable à projets propriétaires, sous condition de citation. 
+    - très utilisés en logiciels de recherche
+    - favorisent la diffusion et adoption
+
+  * **Licences copyleft** :
+    - garantissent que versions dérivées restent libres sous la même licence. 
+    - évitent que le code devienne propriétaire.
+  
+
+## Choix de licence
+
+Pour choisir la licence approprié, il est important de considérer le contexte du projet et les potentielles contraintes. 
+Des outils existent pour une décision informée :
+
+  * [License Selector](https://ufal.github.io/public-license-selector/)
+  * [Choose a License](https://choosealicense.com/)
+  * [TL;DR Legal](https://www.tldrlegal.com/)
+
+::: {.callout-warning title="Licences Creative Commons ?"}
+Les licences Creative Commons (CC) ne sont 
+pas adaptées ni recommandées pour des codes ou logiciels. Des licences spécifiques pour des logiciels existent pour cette raison.
+:::
+
+
+## Licences
+
+
+:::{.small}
+
+| Licence     |   Type    |  Caractéristiques principales                     |
+|-------------|-----------|---------------------------------------------------|
+|MIT          |Permissive |  Réutilisation libre, y compris dans des projets propriétaires, à condition de citer l’auteur·e.  |
+|Apache 2.0   |Permissive |  Comme MIT, mais inclut une clause sur les brevets et exige de mentionner les modifications.      |
+|BSD          |Permissive |  Réutilisation libre sans restriction, intégré dans un logiciel libre ou propriétaire.            |
+|GNU GPL (v3) |Copyleft   |  Toute version modifiée doit rester sous la même licence.                                         |
+|GNU LGPL (v3)|Copyleft   |  Moins stricte que GPL : utilisable pour projets propriétaires si le code reste modifiable.       |
+|The Unlicense|Permissive |  Renonce à tous les droits.                                                                       |
+
+:::
+
+::: {.callout-caution}
+Il est important de vérifier la compatibilité des licences surtout par rapport aux bibliothèques et autres logiciels réutilisés. Par exemple, un code sous licence copyleft oblige au logiciel qui le réutilise à adopter aussi une licence copyleft.
+:::
+
+
+## Indiquer la licence
+
+::: {.columns}
+::: {.column}
+Une fois la licence a été décidée, elle doit être placée à la racine du projet.
+Les fichier de code individuels peuvent aussi inclure une référence à la licence.
+
+  * Fichier texte « LICENSE » à la racine du projet
+  * Le texte complet de la licence indique les conditions 
+  * Sur des plateformes comme GitHub, la licence peut être générée automatiquement. 
+:::
+::: {.column}
+![Exemple de licence MIT sur Github](images/license-mit.png)
+:::
+:::
+
+ 
+## Dépôts de code et logiciels
+
+Les forges comme Gitlab ou Github sont efficaces pour la gestion collaborative du projet, mais c'est important de préserver des versions spécifiques de manière perenne dans un repository indépendant.
+
+Des dépôts comme [Zenodo](https://zenodo.org/) fournissent :
+
+  * un stockage perenne des versions stables du logiciel.
+  * attribution un DOI qui facilite les citations.
+  * gestion des métadonnées en différents formats.
+  * un lien avec le forge original
+  * liens avec des identifiants ORCID
+
+Pour la conservation a long terme, [Software Heritage](https://archive.softwareheritage.org/) archive l'historique du code source avec un identifiant unique (SWHID).
+
+::: aside
+Pour aller en détail :
+  * Liste de [dépôts de code](https://github.com/NLeSC/awesome-research-software-registries
+  * Description du processus de partage avec Zenodo:
+    * [UNIL](https://www.bium.ch/wp-content/uploads/2016/05/D%C3%A9poser-un-logiciel-sur-Zenodo-depuis-GitHub.pdf)
+    * [HEIG-VD](https://res.cloudinary.com/dxvyngy9l/campus/bibliotheque/formations/heigvd_formation_Zenodo)
+:::
+
+
+
+## Documenter la collaboration et changements
+
+Un logiciel publié ne reste pas figé mais il évolue dans le temps.
+
+Il est essentiel de documenter cette évolution à l'aide des métadonnées organisés dans différents fichiers:
+
+  * `README` : mettre à jour l'état du projet et dernière version
+  * `CHANGELOG` : décrire les changements dans la dernière version, nouvelles fonctionnalités et bugs.
+  * `CONTRIBUTING` : explique comment contribuer au projet (corriger un bug, etc.)
+  * `CONTRIBUTORS` : liste les personnes qui ont contribué au projet.
+  * `AUTHORS` : liste uniquement les auteurs légalement liés au projet.
+  * `CODE_OF_CONDUCT` : explique comment interagir en respectant les règles et les autres contributeurs.
+
+::: aside
+Pour aller plus loin voir le guide [opensource.guide](https://opensource.guide/).
+:::
+
+
+## Évaluer et respecter les principes FAIR
+
+Le respect des principes **FAIR** se fait en continu, et à l'aide de différents outils :
+
+  * [FAIR Software Checklist](https://fairsoftwarechecklist.net/v0.2/) : Auto-évaluation avec un badge à intégrer.
+  * [FAIRsoft evaluator](https://openebench.bsc.es/observatory/Evaluation) : Outil d'analyse de conformité du code aux principes FAIR.   
+  * [How FAIR is your software](https://github.com/fair-software/howfairis/) : Outil qui analyse un repository Git et vérifie conformité avec les recommandations [fair-software.eu](http://fair-software.eu/). 
+
+
+## Valorisation du code ou logiciel
+
+L'ouverture du code ou logiciel est une étape de la valorisation.
+Pour encourager la réutilisation et augmenter l'impact différentes options sont possibles:
+
+  * Communiquer sa publication sur:
+    - des réseaux sociaux (académiques et professionnelles)
+    - lestes de diffusion (selon domaine)
+    - sites institutionnelles (école, institut, etc.)
+    - colloques, séances, posters
+  * Publications scientifiques
+    - Ajouter le *DOI* du logiciel dans l'article 
+    - Badge *artifact* pour une publication (ex : [ACM](https://www.acm.org/publications/policies/artifact-review-and-badging-current))
+    - *Resource/software* track pour un congrès (ex : [SIGIR](https://sigir2026.org/en-AU/pages/submissions/resources-track), [ESWC](https://2026.eswc-conferences.org/calls/papers-resource-track/) )
+  * Publication du logiciel dans un journal
+    - [Journal of Open Research Software](http://openresearchsoftware.metajnl.com/)
+    - [Journal of Open Source Software](http://joss.theoj.org/)
+    - [SoftwareX](http://www.journals.elsevier.com/softwarex/)
+    - D'autres [journaux](https://www.software.ac.uk/top-tip/which-journals-should-i-publish-my-software) pour publier un logiciel.
+
+
+
+## References

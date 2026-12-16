@@ -1,0 +1,24 @@
+---
+title: "FAIR Software" 
+author:      
+  - name: "Jean-Paul Calbimonte"
+    orcid: 0000-0002-0364-6945
+execute:
+  echo: true
+
+  
+  code-fold: true 
+listing:  
+  type: grid  
+  categories: false  
+  fields: [title, subtitle, categories,image]
+  grid-item-align: left
+  grid-columns: 3 
+  contents:
+    - "primer/index.qmd"
+    - "slides/code-logiciels.qmd"
+    - "slides/develop.qmd"
+    - "slides/publish.qmd"
+---
+
+Producing and preparing research software following the FAIR principles.

@@ -1,0 +1,23 @@
+color:
+  palette:
+    dark-grey: "#FAFAFA"
+    crsgrey: "#E0E0E0"
+    crsblue: "#001E7C"
+    crsgreen: "#7CA023"
+  background: white
+  foreground: black
+  tertiary: crsgreen
+  
+typography:
+  fonts:
+    - family: Open Sans Pro
+      source: system
+  base: 
+     weight: 300
+  headings:  
+     weight: light 
+     
+
+      
+      
+    
