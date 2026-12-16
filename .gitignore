@@ -1,6 +1,6 @@
 /.quarto/
 /_site/
-/_freeze/
+
 **/*.quarto_ipynb
 
 .vscode/
