@@ -2,147 +2,147 @@
   {
     "objectID": "fair-software/slides/publish.html#introduction",
     "href": "fair-software/slides/publish.html#introduction",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Introduction",
-    "text": "Introduction\nCette formation vise à introduire les concepts et principes fondamentales pour l’ouverture et publication des logiciels de recherche, avec un focus sur la reproductibilité et l’ouverture de ces artefacts.\nResponsable projet: Constance Delamadelaine\n\n\nLe matériel est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 20251.\nProjet financé par swissuniversities et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026"
+    "text": "Introduction\nCette formation vise à introduire les concepts et principes fondamentales pour l’ouverture et partage des logiciels de recherche, avec un focus sur la reproductibilité et l’ouverture de ces artefacts.\nModules de la formation :\n\nGestion des codes et logiciels dans la recherche (partie 1/3)\nDéveloppement des logiciels de recherche (partie 2/3)\nOuverture et partage des logiciels de recherche (partie 3/3) (ce module) \n\n\n\nLe matériel est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 20251.\nLicence :  CC-BY Creative Commons Attribution 4.0 \nFinancement :  Projet financé par swissuniversities et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026"
   },
   {
-    "objectID": "fair-software/slides/publish.html#logiciels-de-recherche-publication-et-ouverture",
-    "href": "fair-software/slides/publish.html#logiciels-de-recherche-publication-et-ouverture",
-    "title": "Publier et ouvrir des logiciels de recherche",
-    "section": "Logiciels de recherche : publication et ouverture",
-    "text": "Logiciels de recherche : publication et ouverture\nUn logiciel qui est déjà prêt à être utilisé peut être publié, afin qu’il soit disponible pour installation et réutilisation.\nPlusieurs versions d’un logiciel peuvent être publiées, ce qui montre la nature évolutive du software.\nMais avant de publier, il faut examiner ce qui va être distribué. S’agit-il d’un : * Script ? * Notebook ? * Bibliothèque (library) ? * Package ? * Application ? * Image (container)?\nCes différents options dénotent le type de distribution du logiciel, comme on verra ensuite."
+    "objectID": "fair-software/slides/publish.html#logiciels-de-recherche-partage-et-ouverture",
+    "href": "fair-software/slides/publish.html#logiciels-de-recherche-partage-et-ouverture",
+    "title": "Partager et ouvrir des logiciels de recherche",
+    "section": "Logiciels de recherche : partage et ouverture",
+    "text": "Logiciels de recherche : partage et ouverture\nUn logiciel qui est déjà prêt à être utilisé peut être partagé, afin qu’il soit disponible pour installation et réutilisation.\nPlusieurs versions d’un logiciel peuvent être publiées, ce qui montre la nature évolutive du software.\nMais avant de partager, il faut examiner ce qui va être distribué. S’agit-il d’un : * Script ? * Notebook ? * Bibliothèque (library) ? * Package ? * Application ? * Image (container)?\nCes différents options dénotent le type de distribution du logiciel, comme on verra ensuite."
   },
   {
     "objectID": "fair-software/slides/publish.html#distribution-scripts",
     "href": "fair-software/slides/publish.html#distribution-scripts",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Distribution : Scripts",
     "text": "Distribution : Scripts\n\n\nUn des artifacts de code ou logiciel le plus simples est un script : * Souvent un fichier code * Est exécuté de manière interactive * Utilise des libraries (bibliothèques) * Inputs fournis par l’utilisateur * Outputs et erreurs gérés par l’utilisateur\nUns script est distribué comme un fichier code avec une documentation minimal pour l’exécuter. Souvent utilisé pour : * reproduire des experiments * générer les graphiques d’un article * automatiser le nettoyage d’un dataset * exécuter des workflows scientifiques * etc.\n\n\n\n\nExemple d’un script Python,"
   },
   {
     "objectID": "fair-software/slides/publish.html#distribution-bibliothèques-libraries",
     "href": "fair-software/slides/publish.html#distribution-bibliothèques-libraries",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Distribution : Bibliothèques (libraries)",
-    "text": "Distribution : Bibliothèques (libraries)\n\n\n\n\n\n\n\nBibliothèque (library)\n\n\nUne bibliothèque est un ensemble de fonctions et routines, déjà compilées et réutilisables par des programmes tiers.\n\n\n\n\n\n\nQuand une partie du code a le potentiel à être réutilisé par d’autres logiciels, il convient de le distribuer comme une bibliothèque (library). Elles se caractérisent par : * fournir des fonctionnalités prêtes à utiliser * fournir des options d’input/output * avoir une interface de programmation (API) * gérer des exceptions\n\n\n\n\nExemple de la bibliothèque CDK-pywrapper en Python"
+    "text": "Distribution : Bibliothèques (libraries)\n\n\n\n\n\n\nBibliothèque (library)\n\n\nUne bibliothèque est un ensemble de fonctions et routines, déjà compilées et réutilisables par des programmes tiers.\n\n\n\n\n\nQuand une partie du code a le potentiel à être réutilisé par d’autres logiciels, il convient de le distribuer comme une bibliothèque (library). Elles se caractérisent par : * fournir des fonctionnalités prêtes à utiliser * fournir des options d’input/output * avoir une interface de programmation (API) * gérer des exceptions\n\n\n\n\nExemple de la bibliothèque CDK-pywrapper en Python"
   },
   {
     "objectID": "fair-software/slides/publish.html#distribution-packages",
     "href": "fair-software/slides/publish.html#distribution-packages",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Distribution : Packages",
-    "text": "Distribution : Packages\n\n\n\n\n\n\n\nPackages (paquets)\n\n\nUn paquet (package) comprend les fichiers de code compilé et exécutable, dépendances, documentation et procédures nécessaires pour l’installation d’un logiciel.\n\n\n\n\n\n\nCaractéristiques d’un package :\n\nun bundle contenant les fichiers du logiciel\ndestiné à la distribution\nreference aux dépendances\ncontient les métadonnées\nlisté dans un index de packages (ex: PyPI, CRAN)\ninstallable avec un package manager (ex: pip, uv)"
+    "text": "Distribution : Packages\n\n\n\n\n\n\nPackages (paquets)\n\n\nUn paquet (package) comprend les fichiers de code compilé et exécutable, dépendances, documentation et procédures nécessaires pour l’installation d’un logiciel.\n\n\n\n\n\nCaractéristiques d’un package :\n\nun bundle contenant les fichiers du logiciel\ndestiné à la distribution\nreference aux dépendances\ncontient les métadonnées\nlisté dans un index de packages (ex: PyPI, CRAN)\ninstallable avec un package manager (ex: pip, uv)"
   },
   {
     "objectID": "fair-software/slides/publish.html#distribution-images",
     "href": "fair-software/slides/publish.html#distribution-images",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Distribution : Images",
     "text": "Distribution : Images\n\n\nUne image de container (ex: Docker) est un fichier contenant un ensemble de logiciels avec toutes les dépendances y compris le système d’exploitation.\nUne image peut permettre de reproduire l’environnement d’exécution et les résultats d’un experiment.\nDes images peuvent être publiées dans un index d’images comme DockerHub.\n\n\n\n\nDockerHub"
   },
   {
     "objectID": "fair-software/slides/publish.html#ouverture-du-code-ou-logiciel",
     "href": "fair-software/slides/publish.html#ouverture-du-code-ou-logiciel",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Ouverture du code ou logiciel",
     "text": "Ouverture du code ou logiciel\nL’ouverture d’un code ou logiciel de recherche présente plusieurs avantages:\n\npermet la réutilisation\naméliore la visibilité et accessibilité\nfacilite la reproductibilité\nfavorise la transparence\naméliore la traçabilité\n\nPour l’ouverture, il est important de gérer les versions et releases, les métadonnées, les licences, et les dépôts à utiliser."
   },
   {
     "objectID": "fair-software/slides/publish.html#gestion-des-métadonnées",
     "href": "fair-software/slides/publish.html#gestion-des-métadonnées",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Gestion des métadonnées",
     "text": "Gestion des métadonnées\n\n\nDes métadonnées clairs et standardisés facilitent la découverte et réutilisation. Exemples de formats :\n\nCitation File Format\nCodeMeta\n\nCes fichiers peuvent être placés dans le repository, et sont compatibles avec Github, Zenodo, Zotero, etc.\n\nPar exemple, en Zenodo il est possible de visualiser ainsi qu’exporter la citation en Codemeta et Citation File Format, parmi d’autres.\n\n\n\nExemple de citation Zenodo"
   },
   {
     "objectID": "fair-software/slides/publish.html#métadonnées-codemeta",
     "href": "fair-software/slides/publish.html#métadonnées-codemeta",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Métadonnées : CodeMeta",
     "text": "Métadonnées : CodeMeta\n\n\nCodeMeta permet de représenter les métadonnées d’un logiciel dans le format JSON-LD, de manière interopérable et lisible par machine.\nLe fichier structure les informations principales:\n\ntitre\nauteur·es\naffiliation\nlangage\ndépendances\nversion\nlicence\netc.\n\nOutil de génération de CodeMeta: CodeMeta Generator\n\nExemple de fichier CodeMeta.\n{\n    \"@context\": \"https://w3id.org/codemeta/3.0\",\n    \"@type\": [\n        \"SoftwareSourceCode\",\n        \"SoftwareApplication\"\n    ],\n    \"author\": [\n        { \"affiliation\": {\n                \"name\": \"UNIL\",\n                \"@type\": \"Organization\"\n            },\n            \"familyName\": \"Tataroglu\",\n            \"givenName\": \"Gözde\",\n            \"@id\": \"_:author_1\",\n            \"@type\": \"Person\"\n        }\n    ],\n    \"codeRepository\": \"https://github.com/aislab-hevs/STKGNN\",\n    \"dateCreated\": \"2025-08-23\",\n    \"dateModified\": \"2025-12-04\",\n    \"datePublished\": \"2026-10-28\",\n    \"description\": \" Scalable Spatio-Temporal Knowledge Graph Reasoning for Activity Recognition\",\n    \"downloadUrl\": \"https://github.com/aislab-hevs/STKGNN/releases\",\n    \"license\": \"https://spdx.org/licenses/MIT\",\n    \"name\": \"STKGNN\",\n    \"programmingLanguage\": \"Jupyter Notebook\",\n    \"releaseNotes\": \"Code and tools for STKGNN\",\n    \"runtimePlatform\": \"Conda\",\n    \"version\": \"v1.0.0\",\n    \"issueTracker\": \"https://api.github.com/repos/aislab-hevs/STKGNN/issues\"\n}"
   },
   {
     "objectID": "fair-software/slides/publish.html#citation-file-format",
     "href": "fair-software/slides/publish.html#citation-file-format",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Citation File Format :",
     "text": "Citation File Format :\n\n\nLe format CFF permet de décrire un logiciel el permettre les citations standardisés.\n\nun fichier CFF utilise le format YAML\nles métadonnées principaux y sont structurés (titre, auteurs, version, etc.)\ncompatible avec Github (détecte automatiquement)\ncompatible avec Zenodo (enrichissement des métadonnées)\n\nOutil de génération de CFF: CFFInit\n\ncff-version: 1.2.0\nmessage: \"If you use this software, please cite it as below.\"\nauthors:\n  - family-names: Druskat\n    given-names: Stephan\n    orcid: https://orcid.org/1234-5678-9101-1121\ntitle: \"My Research Software\"\nversion: 2.0.4\nidentifiers:\n  - type: doi\n    value: 10.5281/zenodo.1234\ndate-released: 2021-08-11\nExemple d’un fichier CITATION.cff"
   },
   {
     "objectID": "fair-software/slides/publish.html#citations-et-dépendances",
     "href": "fair-software/slides/publish.html#citations-et-dépendances",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Citations et dépendances",
     "text": "Citations et dépendances\nIl est important de referencer et citer explicitement d’autres logiciels et bibliothèques ou autres ressources utilisés.\nCes détails peuvent être notés dans le fichier README ou bien les fichiers de métadonnées associés. Il est important de mentionner :\n\nLes créateurs\nLe nom du logiciel/données et version.\nLa date de publication/release\nLe dépôt ou repository où la ressource est disponible\nL’identifiant DOI, URL ou URI"
   },
   {
     "objectID": "fair-software/slides/publish.html#licences-de-code-et-logiciels",
     "href": "fair-software/slides/publish.html#licences-de-code-et-logiciels",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Licences de code et logiciels",
     "text": "Licences de code et logiciels\nLe fait de mettre un logiciel en ligne, sans licence, ne le rend pas réutilisable librement.\nAu contraire, ni l’usage ni la modification ou partage ne sot autorisés sans une licence qui indique le contraire.\nLe choix de la licence peut être influencé par :\n\nles licences des dépendances\nengagements avec des partenaires\ncontrats de propriété intellectuelle\ndirectives des bailleurs de fonds\ndirectives des hautes écoles\npotentielle réutilisation industrielle\n\n\nPublier un code ou un logiciel sans licence revient, en pratique, à en restreindre l’usage. Personne n’a légalement le droit de l’utiliser,\nde le modifier ou de le partager. Pour permettre la réutilisation, il est donc essentiel d’ajouter une licence. Le choix de la licence peut être influencé par les directives internes de la haute école, les accords avec des partenaires, ou les dépendances utilisées, et représente souvent\nun compromis entre ces contraintes."
   },
   {
     "objectID": "fair-software/slides/publish.html#licences-ouvertes",
     "href": "fair-software/slides/publish.html#licences-ouvertes",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Licences ouvertes",
     "text": "Licences ouvertes\nLes deux principaux types de licences ouvertes sont :\n\nLicences permissives :\n\nflexibles pour la réutilisation et modification\napplicable à projets propriétaires, sous condition de citation.\ntrès utilisés en logiciels de recherche\nfavorisent la diffusion et adoption\n\nLicences copyleft :\n\ngarantissent que versions dérivées restent libres sous la même licence.\névitent que le code devienne propriétaire."
   },
   {
     "objectID": "fair-software/slides/publish.html#choix-de-licence",
     "href": "fair-software/slides/publish.html#choix-de-licence",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Choix de licence",
-    "text": "Choix de licence\nPour choisir la licence approprié, il est important de considérer le contexte du projet et les potentielles contraintes. Des outils existent pour une décision informée :\n\nLicense Selector\nChoose a License\nTL;DR Legal\n\n\n\n\n\n\n\n\nLicences Creative Commons ?\n\n\nLes licences Creative Commons (CC) ne sont pas adaptées ni recommandées pour des codes ou logiciels. Des licences spécifiques pour des logiciels existent pour cette raison."
+    "text": "Choix de licence\nPour choisir la licence approprié, il est important de considérer le contexte du projet et les potentielles contraintes. Des outils existent pour une décision informée :\n\nLicense Selector\nChoose a License\nTL;DR Legal\n\n\n\n\n\n\n\nLicences Creative Commons ?\n\n\nLes licences Creative Commons (CC) ne sont pas adaptées ni recommandées pour des codes ou logiciels. Des licences spécifiques pour des logiciels existent pour cette raison."
   },
   {
     "objectID": "fair-software/slides/publish.html#licences",
     "href": "fair-software/slides/publish.html#licences",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Licences",
     "text": "Licences\n\n\n\n\n\n\n\n\n\nLicence\nType\nCaractéristiques principales\n\n\n\n\nMIT\nPermissive\nRéutilisation libre, y compris dans des projets propriétaires, à condition de citer l’auteur·e.\n\n\nApache 2.0\nPermissive\nComme MIT, mais inclut une clause sur les brevets et exige de mentionner les modifications.\n\n\nBSD\nPermissive\nRéutilisation libre sans restriction, intégré dans un logiciel libre ou propriétaire.\n\n\nGNU GPL (v3)\nCopyleft\nToute version modifiée doit rester sous la même licence.\n\n\nGNU LGPL (v3)\nCopyleft\nMoins stricte que GPL : utilisable pour projets propriétaires si le code reste modifiable.\n\n\nThe Unlicense\nPermissive\nRenonce à tous les droits.\n\n\n\n\n\n\n\n\n\n\nCaution\n\n\nIl est important de vérifier la compatibilité des licences surtout par rapport aux bibliothèques et autres logiciels réutilisés. Par exemple, un code sous licence copyleft oblige au logiciel qui le réutilise à adopter aussi une licence copyleft."
   },
   {
     "objectID": "fair-software/slides/publish.html#indiquer-la-licence",
     "href": "fair-software/slides/publish.html#indiquer-la-licence",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Indiquer la licence",
     "text": "Indiquer la licence\n\n\nUne fois la licence a été décidée, elle doit être placée à la racine du projet. Les fichier de code individuels peuvent aussi inclure une référence à la licence.\n\nFichier texte « LICENSE » à la racine du projet\nLe texte complet de la licence indique les conditions\nSur des plateformes comme GitHub, la licence peut être générée automatiquement.\n\n\n\n\n\nExemple de licence MIT sur Github"
   },
   {
     "objectID": "fair-software/slides/publish.html#dépôts-de-code-et-logiciels",
     "href": "fair-software/slides/publish.html#dépôts-de-code-et-logiciels",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Dépôts de code et logiciels",
     "text": "Dépôts de code et logiciels\nLes forges comme Gitlab ou Github sont efficaces pour la gestion collaborative du projet, mais c’est important de préserver des versions spécifiques de manière perenne dans un repository indépendant.\nDes dépôts comme Zenodo fournissent :\n\nun stockage perenne des versions stables du logiciel.\nattribution un DOI qui facilite les citations.\ngestion des métadonnées en différents formats.\nun lien avec le forge original\nliens avec des identifiants ORCID\n\nPour la conservation a long terme, Software Heritage archive l’historique du code source avec un identifiant unique (SWHID).\n\n\nPour aller en détail : * Liste de [dépôts de code](https://github.com/NLeSC/awesome-research-software-registries * Description du processus de partage avec Zenodo: * UNIL * HEIG-VD"
   },
   {
     "objectID": "fair-software/slides/publish.html#documenter-la-collaboration-et-changements",
     "href": "fair-software/slides/publish.html#documenter-la-collaboration-et-changements",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Documenter la collaboration et changements",
     "text": "Documenter la collaboration et changements\nUn logiciel publié ne reste pas figé mais il évolue dans le temps.\nIl est essentiel de documenter cette évolution à l’aide des métadonnées organisés dans différents fichiers:\n\nREADME : mettre à jour l’état du projet et dernière version\nCHANGELOG : décrire les changements dans la dernière version, nouvelles fonctionnalités et bugs.\nCONTRIBUTING : explique comment contribuer au projet (corriger un bug, etc.)\nCONTRIBUTORS : liste les personnes qui ont contribué au projet.\nAUTHORS : liste uniquement les auteurs légalement liés au projet.\nCODE_OF_CONDUCT : explique comment interagir en respectant les règles et les autres contributeurs.\n\n\n\nPour aller plus loin voir le guide opensource.guide."
   },
   {
     "objectID": "fair-software/slides/publish.html#évaluer-et-respecter-les-principes-fair",
     "href": "fair-software/slides/publish.html#évaluer-et-respecter-les-principes-fair",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Évaluer et respecter les principes FAIR",
     "text": "Évaluer et respecter les principes FAIR\nLe respect des principes FAIR se fait en continu, et à l’aide de différents outils :\n\nFAIR Software Checklist : Auto-évaluation avec un badge à intégrer.\nFAIRsoft evaluator : Outil d’analyse de conformité du code aux principes FAIR.\n\nHow FAIR is your software : Outil qui analyse un repository Git et vérifie conformité avec les recommandations fair-software.eu."
   },
   {
     "objectID": "fair-software/slides/publish.html#valorisation-du-code-ou-logiciel",
     "href": "fair-software/slides/publish.html#valorisation-du-code-ou-logiciel",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "Valorisation du code ou logiciel",
     "text": "Valorisation du code ou logiciel\nL’ouverture du code ou logiciel est une étape de la valorisation. Pour encourager la réutilisation et augmenter l’impact différentes options sont possibles:\n\nCommuniquer sa publication sur:\n\ndes réseaux sociaux (académiques et professionnelles)\nlestes de diffusion (selon domaine)\nsites institutionnelles (école, institut, etc.)\ncolloques, séances, posters\n\nPublications scientifiques\n\nAjouter le DOI du logiciel dans l’article\nBadge artifact pour une publication (ex : ACM)\nResource/software track pour un congrès (ex : SIGIR, ESWC )\n\nPublication du logiciel dans un journal\n\nJournal of Open Research Software\nJournal of Open Source Software\nSoftwareX\nD’autres journaux pour publier un logiciel."
   },
   {
     "objectID": "fair-software/slides/publish.html#references",
     "href": "fair-software/slides/publish.html#references",
-    "title": "Publier et ouvrir des logiciels de recherche",
+    "title": "Partager et ouvrir des logiciels de recherche",
     "section": "References",
     "text": "References\n\n\n\n\n1. Pasche, E. & Delamadeleine, C. Guide: Gérer et ouvrir ses codes et logiciels selon les principes FAIR. (2025)."
   },
@@ -151,7 +151,7 @@
     "href": "fair-software/slides/demo.html#code-2",
     "title": "Testing page",
     "section": "Code 2",
-    "text": "Code 2\n\n\n\n\n\nflowchart LR\n   C --&gt; D(Planifier)\n   D --&gt; F(Collecter)\n   F --&gt; E(Traiter)\n   E --&gt; G(Publier)\n   G --&gt; H(Préserver)\n   H --&gt; C(Réutiliser)"
+    "text": "Code 2\n\n\n\n\n\n\nflowchart LR\n   C --&gt; D(Planifier)\n   D --&gt; F(Collecter)\n   F --&gt; E(Traiter)\n   E --&gt; G(Publier)\n   G --&gt; H(Préserver)\n   H --&gt; C(Réutiliser)"
   },
   {
     "objectID": "fair-software/slides/demo.html#exemples",
@@ -179,7 +179,7 @@
     "href": "fair-software/slides/demo.html#coso",
     "title": "Testing page",
     "section": "coso",
-    "text": "coso\nYou can also create these questions dynamically, using variables from your R session.\n\nThe square root of 16 is: \n\nThe blanks are case-sensitive; if you don’t care about case, use the argument ignore_case = TRUE.\n\nWhat is the letter after D?"
+    "text": "coso\nYou can also create these questions dynamically, using variables from your R session.\n\nThe square root of 49 is: \n\nThe blanks are case-sensitive; if you don’t care about case, use the argument ignore_case = TRUE.\n\nWhat is the letter after D?"
   },
   {
     "objectID": "fair-software/slides/demo.html#more-more",
@@ -207,7 +207,7 @@
     "href": "fair-software/slides/demo.html#longer-mcqs-longmcq",
     "title": "Testing page",
     "section": "Longer MCQs (longmcq())",
-    "text": "Longer MCQs (longmcq())\nWhen your answers are very long, sometimes a drop-down select box gets formatted oddly. You can use longmcq() to deal with this. Since the answers are long, It’s probably best to set up the options inside an R chunk with echo=FALSE.\nWhat is a p-value?\n\n the probability that the null hypothesis is true the probability of the observed, or more extreme, data, under the assumption that the null-hypothesis is true the probability of making an error in your conclusion\n\nWhat is true about a 95% confidence interval of the mean?\n\n there is a 95% probability that the true mean lies within this range 95% of the data fall within this range if you repeated the process many times, 95% of intervals calculated in this way contain the true mean"
+    "text": "Longer MCQs (longmcq())\nWhen your answers are very long, sometimes a drop-down select box gets formatted oddly. You can use longmcq() to deal with this. Since the answers are long, It’s probably best to set up the options inside an R chunk with echo=FALSE.\nWhat is a p-value?\n\n the probability that the null hypothesis is true the probability of the observed, or more extreme, data, under the assumption that the null-hypothesis is true the probability of making an error in your conclusion\n\nWhat is true about a 95% confidence interval of the mean?\n\n 95% of the data fall within this range if you repeated the process many times, 95% of intervals calculated in this way contain the true mean there is a 95% probability that the true mean lies within this range"
   },
   {
     "objectID": "fair-software/slides/demo.html#checked-sections",
@@ -256,7 +256,7 @@
     "href": "fair-software/index.html",
     "title": "FAIR Software",
     "section": "",
-    "text": "Producing and preparing research software following the FAIR principles.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrimer on FAIR software\n\n\nGuidelines for implementing the FAIR principles in research software\n\n\n\nPrimer\n\n\n\n\n\n\n\n\n\n\n\n\n\nFAIR codes et logiciels\n\n\nFormation pour la gestion des codes et logiciels dans la recherche\n\n\n\nFormation\n\n\n\n\n\n\n\n\n\n\n\n\n\nOrganisation et développement des logiciels de recherche\n\n\nFormation et guide pour le développement des logiciels de recherche\n\n\n\nFormation\n\n\n\n\n\n\n\n\n\n\n\n\n\nPublier et ouvrir des logiciels de recherche\n\n\nFormation et guide pour l’ouverture et publication des logiciels de recherche\n\n\n\nFormation\n\n\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Producing and preparing research software following the FAIR principles.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrimer on FAIR software\n\n\nGuidelines for implementing the FAIR principles in research software\n\n\n\nPrimer\n\n\n\n\n\n\n\n\n\n\n\n\n\nFAIR codes et logiciels\n\n\nFormation pour la gestion des codes et logiciels dans la recherche (partie 1/3)\n\n\n\nFormation\n\n\n\n\n\n\n\n\n\n\n\n\n\nOrganisation et développement des logiciels de recherche\n\n\nFormation et guide pour le développement des logiciels de recherche\n\n\n\nFormation\n\n\n\n\n\n\n\n\n\n\n\n\n\nPartager et ouvrir des logiciels de recherche\n\n\nFormation et guide pour l’ouverture et partage des logiciels de recherche\n\n\n\nFormation\n\n\n\n\n\n\nNo matching items\n Back to top"
   },
   {
     "objectID": "fair-software/primer/index.html",
@@ -270,14 +270,14 @@
     "href": "fair-software/slides/code-logiciels.html#introduction",
     "title": "FAIR codes et logiciels",
     "section": "Introduction",
-    "text": "Introduction\nCette formation vise à introduire les concepts et principes fondamentales pour la gestion des logiciels de recherche, avec un focus sur la reproductibilité et l’ouverture de ces artefacts.\n\n\nLe matériel est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 20251."
+    "text": "Introduction\nCette formation vise à introduire les concepts et principes fondamentales pour la gestion des logiciels de recherche, avec un focus sur la reproductibilité et l’ouverture de ces artefacts.\nModules de la formation :\n\nGestion des codes et logiciels dans la recherche (partie 1/3) (ce module) \nDéveloppement des logiciels de recherche (partie 2/3)\nOuverture et partage des logiciels de recherche (partie 3/3)\n\n\n\nLe matériel est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 20251.\nLicence :  CC-BY Creative Commons Attribution 4.0 \nFinancement :  Projet financé par swissuniversities et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026"
   },
   {
     "objectID": "fair-software/slides/code-logiciels.html#codes-et-logiciels",
     "href": "fair-software/slides/code-logiciels.html#codes-et-logiciels",
     "title": "FAIR codes et logiciels",
     "section": "Codes et logiciels",
-    "text": "Codes et logiciels\nCode et logiciel ne sont pas deux concepts équivalents. Les deux sont produits, utilisés et publiés dans la recherche et il est important de les distinguer.\n\n\nCode\n\nfichiers écrits dans un langage de programmation (ex : Python, R)\ncompilables ou interprétables\nconçus pour des tâches spécifiques: nettoyage des données, analyse, automatisation, visualisation de données, évaluation, etc.\n\n\nLogiciel\n\ncode structuré et packagé, deployable, distribuable, intégrable\ncontient du code ainsi que d’autres composants: fichiers config, documentation, bibliothèques et dépendances.\npeut être versionné, enrichi et intégré.\n\n\n\nDans le contexte de la recherche, les termes « code » et « logiciel » sont souvent utilisés de manière interchangeable. Pourtant, ils renvoient à des niveaux d’organisation et d’intention différents : le logiciel repose toujours sur du code, mais tout code n’a pas vocation à devenir un logiciel. Ce chapitre clarifie ces distinctions\net décrit les différents statuts de diffusion.1"
+    "text": "Codes et logiciels\nCode et logiciel ne sont pas deux concepts équivalents. Les deux sont produits, utilisés et partagés dans la recherche et il est important de les distinguer.\n\n\nCode\n\nfichiers écrits dans un langage de programmation (ex : Python, R)\ncompilables ou interprétables\nconçus pour des tâches spécifiques: nettoyage des données, analyse, automatisation, visualisation de données, évaluation, etc.\n\n\nLogiciel\n\ncode structuré et packagé, deployable, distribuable, intégrable\ncontient du code ainsi que d’autres composants: fichiers config, documentation, bibliothèques et dépendances.\npeut être versionné, enrichi et intégré.\n\n\n\nDans le contexte de la recherche, les termes « code » et « logiciel » sont souvent utilisés de manière interchangeable. Pourtant, ils renvoient à des niveaux d’organisation et d’intention différents : le logiciel repose toujours sur du code, mais tout code n’a pas vocation à devenir un logiciel. Ce chapitre clarifie ces distinctions\net décrit les différents statuts de diffusion.1"
   },
   {
     "objectID": "fair-software/slides/code-logiciels.html#code-dans-la-recherche",
@@ -312,7 +312,7 @@
     "href": "fair-software/slides/code-logiciels.html#logiciel",
     "title": "FAIR codes et logiciels",
     "section": "Logiciel",
-    "text": "Logiciel\n\n\n\n\n\n\n\nLogiciel\n\n\nUn logiciel est une forme plus structurée et pérenne de code1.\n\n\n\n\nUn logiciel contient du code, mais aussi d’autres composants, ex :\n\n\nfichiers de configuration\ndocumentation\ninterfaces utilisateur\nbibliothèques externes\netc.\n\n\nUn logiciel peut évoluer, être versionné, être enrichi par des contributions externes, être distribué, ou être intégré dans d’autres logiciels."
+    "text": "Logiciel\n\n\n\n\n\n\nLogiciel\n\n\nUn logiciel est une forme plus structurée et pérenne de code1.\n\n\n\nUn logiciel contient du code, mais aussi d’autres composants, ex :\n\n\nfichiers de configuration\ndocumentation\ninterfaces utilisateur\nbibliothèques externes\netc.\n\n\nUn logiciel peut évoluer, être versionné, être enrichi par des contributions externes, être distribué, ou être intégré dans d’autres logiciels."
   },
   {
     "objectID": "fair-software/slides/code-logiciels.html#complexité-des-logiciels",
@@ -326,14 +326,14 @@
     "href": "fair-software/slides/code-logiciels.html#logiciels-dans-la-recherche",
     "title": "FAIR codes et logiciels",
     "section": "Logiciels dans la recherche",
-    "text": "Logiciels dans la recherche\nDans la recherche une grande hétérogénéité de logiciels est produite, en fonction de leur1 :\n\n\nComplexité : notebooks, scripts, systèmes complexes, applications, etc.\nDurée de vie : semaines, mois, plusieurs années\nÉquipes : seul·e, équipe de plusieurs personnes, communautés\nUsages : collecte, traitement, visualisation, etc.\nRésultats : systèmes modèles, algorithmes\n\n\nVues ces différences, la gestion du cycle de vie et la potentielle publication d’un logiciel peut varier également.\n\nDans la recherche, les codes et logiciels varient largement par leur complexité (d’un simple script à un programme structuré en milliers de lignes), leur durée de vie (de quelques semaines à plusieurs années), leurs modes de développement (seul·e, en équipe ou en communauté) et leurs usages, qu’ils servent d’outils (collecte, traitement, visualisation) ou constituent des résultats en soi (modèles, algorithmes). Ces caractéristiques spécifiques entraînent des modalités d’ouverture qui\nleur sont propres."
+    "text": "Logiciels dans la recherche\nDans la recherche une grande hétérogénéité de logiciels est produite, en fonction de leur1 :\n\n\nComplexité : notebooks, scripts, systèmes complexes, applications, etc.\nDurée de vie : semaines, mois, plusieurs années\nÉquipes : seul·e, équipe de plusieurs personnes, communautés\nUsages : collecte, traitement, visualisation, etc.\nRésultats : systèmes modèles, algorithmes\n\n\nVues ces différences, la gestion du cycle de vie et la potentielle diffusion ou partage d’un logiciel peut varier également.\n\nDans la recherche, les codes et logiciels varient largement par leur complexité (d’un simple script à un programme structuré en milliers de lignes), leur durée de vie (de quelques semaines à plusieurs années), leurs modes de développement (seul·e, en équipe ou en communauté) et leurs usages, qu’ils servent d’outils (collecte, traitement, visualisation) ou constituent des résultats en soi (modèles, algorithmes). Ces caractéristiques spécifiques entraînent des modalités d’ouverture qui\nleur sont propres."
   },
   {
     "objectID": "fair-software/slides/code-logiciels.html#logiciel-ou-données",
     "href": "fair-software/slides/code-logiciels.html#logiciel-ou-données",
     "title": "FAIR codes et logiciels",
     "section": "Logiciel ou données ?",
-    "text": "Logiciel ou données ?\nUn logiciel est du data3, mais un type spécial de data. Comme toute donnée, un logiciel peut être:\n\nstocké sous forme des bits\nlu, traité, interprété\nl’entrée ou sortie (input/output) d’un processus\nassigné à un DOI \nlié à une licence\npublié dans un dépôt (repository)"
+    "text": "Logiciel ou données ?\nUn logiciel est du data3, mais un type spécial de data. Comme toute donnée, un logiciel peut être:\n\nstocké sous forme des bits\nlu, traité, interprété\nl’entrée ou sortie (input/output) d’un processus\nassigné à un DOI \nlié à une licence\npartagé dans un dépôt (repository)"
   },
   {
     "objectID": "fair-software/slides/code-logiciels.html#logiciel-un-type-spécial-de-data-esciencecenter",
@@ -375,7 +375,7 @@
     "href": "fair-software/slides/code-logiciels.html#cycle-de-vie-des-logiciels-de-recherche",
     "title": "FAIR codes et logiciels",
     "section": "Cycle de vie des logiciels de recherche",
-    "text": "Cycle de vie des logiciels de recherche\nLes logiciels évoluent et passent par différentes étapes dès la conception à la publication et réutilisation.\n\n\n\nCycle de vie des logiciels de recherche selon la Task Force Research Software de l’EOSC5"
+    "text": "Cycle de vie des logiciels de recherche\nLes logiciels évoluent et passent par différentes étapes dès la conception à la réutilisation et partage.\n\n\n\nCycle de vie des logiciels de recherche selon la Task Force Research Software de l’EOSC5"
   },
   {
     "objectID": "fair-software/slides/code-logiciels.html#diffusion-des-logiciels-de-recherche",
@@ -522,7 +522,7 @@
     "href": "fair-software/slides/develop.html#introduction",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "Introduction",
-    "text": "Introduction\nCette formation vise à introduire les concepts et principes fondamentales pour la gestion et développement des logiciels de recherche, avec un focus sur la reproductibilité et l’ouverture de ces artefacts.\n\n\nLe matériel est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 20251."
+    "text": "Introduction\nCette formation vise à introduire les concepts et principes fondamentales pour la gestion et développement des logiciels de recherche, avec un focus sur la reproductibilité et l’ouverture de ces artefacts.\nModules de la formation :\n\nGestion des codes et logiciels dans la recherche (partie 1/3)\nDéveloppement des logiciels de recherche (partie 2/3) (ce module) \nOuverture et partage des logiciels de recherche (partie 3/3)\n\n\n\nLe matériel est basée partiellement sur le Guide : Gérer et ouvrir ses codes et logiciels selon les principes FAIR. Pasche, E. et Delamadeleine, C. HES-SO. 20251.\nLicence :  CC-BY Creative Commons Attribution 4.0 \nFinancement :  Projet financé par swissuniversities et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026"
   },
   {
     "objectID": "fair-software/slides/develop.html#réutilisation-des-logiciels",
@@ -543,7 +543,7 @@
     "href": "fair-software/slides/develop.html#smp-software-management-plan",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "SMP : Software Management Plan",
-    "text": "SMP : Software Management Plan\n\n\n\n\n\n\n\nC’est quoi un SMP ?\n\n\nUn SMP décrit comment un logiciel de recherche sera développé et maintenu tout au long du cycle de vie.\n\n\n\n\nUn DMP répond à des questions fondamentales pour un logiciel :\n\n\n\nÀ quoi sert-il ?\nÀ qui s’adresse-t-il ?\nQuels sont ses dépendances ?\n\n\n\nDe quelles ressources a-t-il besoin ?\nQui en est responsable ?\nCombien de temps sera-t-il disponible ?"
+    "text": "SMP : Software Management Plan\n\n\n\n\n\n\nC’est quoi un SMP ?\n\n\nUn SMP décrit comment un logiciel de recherche sera développé et maintenu tout au long du cycle de vie.\n\n\n\nUn DMP répond à des questions fondamentales pour un logiciel :\n\n\n\nÀ quoi sert-il ?\nÀ qui s’adresse-t-il ?\nQuels sont ses dépendances ?\n\n\n\nDe quelles ressources a-t-il besoin ?\nQui en est responsable ?\nCombien de temps sera-t-il disponible ?"
   },
   {
     "objectID": "fair-software/slides/develop.html#smp-software-management-plan-1",
@@ -564,7 +564,7 @@
     "href": "fair-software/slides/develop.html#smp-scope-du-logiciel",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "SMP : Scope du logiciel",
-    "text": "SMP : Scope du logiciel\n\n\n\n\n\n\n\nQu’est-ce que le Scope ?\n\n\nIl indique le context général du logiciel, en répondant à quatre aspects : accessibilité, réutilisation, utilisateurs, et communauté.\n\n\n\n\n\n\n\nCe logiciel sera-t-il accessible publiquement ?\n\nAccessible sous quels conditions. Si non il faut expliquer pourquoi.\n\nCe logiciel sera-t-il réutilisé ?\n\nUtilisation au delà de son but initial, plus longue durée\n\n\n\n\nQui seront les utilisateurs de ce logiciel ?\n\nUtilisé par d’autres chercheurs, même modifié ou intégré dans le futur.\n\nExiste-t-il une communauté autour de ce logiciel ?\n\nPeut impliquer du support, formation, et maintenance long-terme."
+    "text": "SMP : Scope du logiciel\n\n\n\n\n\n\nQu’est-ce que le Scope ?\n\n\nIl indique le context général du logiciel, en répondant à quatre aspects : accessibilité, réutilisation, utilisateurs, et communauté.\n\n\n\n\n\n\nCe logiciel sera-t-il accessible publiquement ?\n\nAccessible sous quels conditions. Si non il faut expliquer pourquoi.\n\nCe logiciel sera-t-il réutilisé ?\n\nUtilisation au delà de son but initial, plus longue durée\n\n\n\n\nQui seront les utilisateurs de ce logiciel ?\n\nUtilisé par d’autres chercheurs, même modifié ou intégré dans le futur.\n\nExiste-t-il une communauté autour de ce logiciel ?\n\nPeut impliquer du support, formation, et maintenance long-terme."
   },
   {
     "objectID": "fair-software/slides/develop.html#smp-gestion-du-logiciel",
@@ -599,14 +599,14 @@
     "href": "fair-software/slides/develop.html#plateformes-et-organisation",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "Plateformes et organisation",
-    "text": "Plateformes et organisation\nAvant de coder, il est important de décider sur quelle plateforme le code sera géré.\n\n\nLe code est souvent hébergé sur des forges comme Github, Gitea, Gitlab ou Bitbucket, avec les avantages suivants:\n\n\nCollaboration : mécanismes intégrés pour le développement en équipe\nVersioning : gestion intégré des versions de code\nAutomatisation : gestion continue d’intégration et livraison\nPublication : ouverture facilitée du code\nGestion projet : intégration de gestion des tâche et issues.\n\n\n\n\n\n\nExemple de projet Gitlab.\n\n\n\nLes forges peuvent aussi être installés en local, sous certaines conditions.\n\nUtiliser un système de contrôle de versions Dès le début du projet, il est recommandé d’utiliser un système de contrôle de versions comme CVS, Git, Mercurial ou Subversion pour permettre de suivre les modifications, collaborer efficacement et assurer la reproductibilité. Pour exploiter pleinement ces outils, le code est généralement hébergé sur une forge logicielle, telle que Bitbucket, Gitea, GitHub ou GitLab.\n  Point d’attention \nCes forges logicielles ne garantissent pas la conservation à long terme. Certaines ont déjà disparu « comme ce fut le cas de Google Code et Gitorious en 2015 et d’une partie de BitBucket en 2020 »19. Il est donc recommandé de privilégier les forges gérées par des institutions publiques ou d’archiver les versions stables dans des dépôts comme Zenodo dont l’archivage des versions déposées se fait automatiquement via Software Heritage, garantissant ainsi la conservation à long terme."
+    "text": "Plateformes et organisation\nAvant de coder, il est important de décider sur quelle plateforme le code sera géré.\n\n\nLe code est souvent hébergé sur des forges comme Github, Gitea, Gitlab ou Bitbucket, avec les avantages suivants:\n\n\nCollaboration : mécanismes intégrés pour le développement en équipe\nVersioning : gestion intégré des versions de code\nAutomatisation : gestion continue d’intégration et livraison\nPartage : ouverture facilitée du code\nGestion projet : intégration de gestion des tâche et issues.\n\n\n\n\n\n\nExemple de projet Gitlab.\n\n\n\nLes forges peuvent aussi être installés en local, sous certaines conditions.\n\nUtiliser un système de contrôle de versions Dès le début du projet, il est recommandé d’utiliser un système de contrôle de versions comme CVS, Git, Mercurial ou Subversion pour permettre de suivre les modifications, collaborer efficacement et assurer la reproductibilité. Pour exploiter pleinement ces outils, le code est généralement hébergé sur une forge logicielle, telle que Bitbucket, Gitea, GitHub ou GitLab.\n  Point d’attention \nCes forges logicielles ne garantissent pas la conservation à long terme. Certaines ont déjà disparu « comme ce fut le cas de Google Code et Gitorious en 2015 et d’une partie de BitBucket en 2020 »19. Il est donc recommandé de privilégier les forges gérées par des institutions publiques ou d’archiver les versions stables dans des dépôts comme Zenodo dont l’archivage des versions déposées se fait automatiquement via Software Heritage, garantissant ainsi la conservation à long terme."
   },
   {
     "objectID": "fair-software/slides/develop.html#gestion-des-versions",
     "href": "fair-software/slides/develop.html#gestion-des-versions",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "Gestion des versions",
-    "text": "Gestion des versions\n\n\n\n\n\n\n\nSystème de contrôle de versions\n\n\nOrganise et consigne les modifications apportées à un ou plusieurs fichiers au fil du temps, permettant de revenir sur des versions spécifiques.\n\n\n\n\n\n\nUn logiciel est une collection de fichiers :\n\nFichiers de code\nDocumentation\nFichiers de configuration\nFichiers de déploiement\n\n\n\n\nCes fichier sont stockés et gérés avec un système de contrôle de versions comme git.\n\n\n\n\n\n\n\nPour aller plus loin: une présentation dédiée au contrôle de versions préparé par l’Université de Zurich"
+    "text": "Gestion des versions\n\n\n\n\n\n\nSystème de contrôle de versions\n\n\nOrganise et consigne les modifications apportées à un ou plusieurs fichiers au fil du temps, permettant de revenir sur des versions spécifiques.\n\n\n\n\n\nUn logiciel est une collection de fichiers :\n\nFichiers de code\nDocumentation\nFichiers de configuration\nFichiers de déploiement\n\n\n\n\nCes fichier sont stockés et gérés avec un système de contrôle de versions comme git.\n\n\n\n\n\n\n\nPour aller plus loin: une présentation dédiée au contrôle de versions préparé par l’Université de Zurich"
   },
   {
     "objectID": "fair-software/slides/develop.html#gestion-des-versions-commit",
@@ -641,7 +641,7 @@
     "href": "fair-software/slides/develop.html#gestion-des-versons-changelog",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "Gestion des versons : Changelog",
-    "text": "Gestion des versons : Changelog\n\n\n\n\n\n\n\nQu’est-ce que le Changelog\n\n\nUn journal lisible par l’utilisateur qui résume les modifications de chaque nouvelle version.\n\n\n\n\n\n\n\n\n\nExemple de Changelog.\n\n\n\n\nDocumente toutes les modifications d’une version\nRegroupe les commits de cette version\nAnnonce potentielles incompatibilités\nPeut être utilisé pour générer un DOI"
+    "text": "Gestion des versons : Changelog\n\n\n\n\n\n\nQu’est-ce que le Changelog\n\n\nUn journal lisible par l’utilisateur qui résume les modifications de chaque nouvelle version.\n\n\n\n\n\n\n\n\nExemple de Changelog.\n\n\n\n\nDocumente toutes les modifications d’une version\nRegroupe les commits de cette version\nAnnonce potentielles incompatibilités\nPeut être utilisé pour générer un DOI"
   },
   {
     "objectID": "fair-software/slides/develop.html#code-langages-de-programmation",
@@ -662,7 +662,7 @@
     "href": "fair-software/slides/develop.html#gestion-des-dépendances",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "Gestion des dépendances",
-    "text": "Gestion des dépendances\n\n\n\n\n\n\n\nQu’est-ce que des dépendances ?\n\n\nDes bibliothèques (“libraries”) ou outils externes nécessaires au fonctionnement du logiciel.\n\n\n\n\nIl est important de spécifier quelles sont les dépendances d’un logiciel afin qu’il puisse être vraiment installé et réutilisé, y compris la version.\nChaque langage de programmation a sa propre façon de gérer et documenter ses dépendances."
+    "text": "Gestion des dépendances\n\n\n\n\n\n\nQu’est-ce que des dépendances ?\n\n\nDes bibliothèques (“libraries”) ou outils externes nécessaires au fonctionnement du logiciel.\n\n\n\nIl est important de spécifier quelles sont les dépendances d’un logiciel afin qu’il puisse être vraiment installé et réutilisé, y compris la version.\nChaque langage de programmation a sa propre façon de gérer et documenter ses dépendances."
   },
   {
     "objectID": "fair-software/slides/develop.html#gestion-des-dépendances-python",
@@ -697,7 +697,7 @@
     "href": "fair-software/slides/develop.html#documentation-readme",
     "title": "Organisation et développement des logiciels de recherche",
     "section": "Documentation : README",
-    "text": "Documentation : README\n\n\n\n\n\n\n\nQu’est-ce qu’un fichier README ?\n\n\nIl est le point d’entrée principal du logiciel et inclut la description et informations essentielles pour le réutiliser.\n\n\n\n\n\n\n\nRédigé en texte structuré, ex : Markdown\n\nInclut généralement4:\n\nNom et objectif\nInstructions d’installation \nInstructions pour démarrer\nVersion\nAuteurs/contributeurs\nLicence\nLines vers tutoriels/documentation supplémentaire \n\n\n\n\n\n\nExemple de fichier README\n\n\n\n\n\nMême si le code est simple ou provisoire, un « README » bien rédigé augmente considérablement les chances de réutilisation. Il est rédigé en texte structuré (souvent en Markdown).\n\n\n\nModèles de README : Make a README, Modèle EPFL\nExemples : Awesome README"
+    "text": "Documentation : README\n\n\n\n\n\n\nQu’est-ce qu’un fichier README ?\n\n\nIl est le point d’entrée principal du logiciel et inclut la description et informations essentielles pour le réutiliser.\n\n\n\n\n\n\nRédigé en texte structuré, ex : Markdown\n\nInclut généralement4:\n\nNom et objectif\nInstructions d’installation \nInstructions pour démarrer\nVersion\nAuteurs/contributeurs\nLicence\nLines vers tutoriels/documentation supplémentaire \n\n\n\n\n\n\nExemple de fichier README\n\n\n\n\n\nMême si le code est simple ou provisoire, un « README » bien rédigé augmente considérablement les chances de réutilisation. Il est rédigé en texte structuré (souvent en Markdown).\n\n\n\nModèles de README : Make a README, Modèle EPFL\nExemples : Awesome README"
   },
   {
     "objectID": "fair-software/slides/develop.html#documentation-exemples-et-tutoriels",
