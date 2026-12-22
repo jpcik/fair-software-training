@@ -1,20 +1,20 @@
 ---
-title: "Publier et ouvrir des logiciels de recherche"
+title: "Partager et ouvrir des logiciels de recherche"
 from: markdown+emoji
 image: images/fair-code.png
-subtitle: "Formation et guide pour l'ouverture et publication des logiciels de recherche"
+subtitle: "Formation et guide pour l'ouverture et partage des logiciels de recherche"
 author:      
   - name: "Jean-Paul Calbimonte"
     orcid: 0000-0002-0364-6945
     affiliations: 
-      - name: HEG Genève, HES-SO Haute École Spécialisée de Suisse Occidentale
+      - name: HES-SO Haute École Spécialisée de Suisse Occidentale
         city: Geneva
         url: https://hes-so.ch
     institute:
-    - name: HEG Genève, HES-SO Haute École Spécialisée de Suisse Occidentale
+    - name: HES-SO Haute École Spécialisée de Suisse Occidentale
       city: Geneva
       url: https://hes-so.ch
-  - name: "Constance Delamadelaine"
+  - name: "Constance Delamadeleine"
     affiliations: 
       - name: Responsable Open Research Data, HES-SO Haute École Spécialisée de Suisse Occidentale
         city: Delémont 
@@ -41,7 +41,7 @@ format:
     auto-stretch: false    
     progress: true
     slide-number: true
-    footer: "HES-SO University of Applied Sciences and Arts Western Switzerland"
+    footer: "HES-SO Haute École Spécialisée de Suisse Occidentale"
     css: [assets/webex.css]
     include-after-body: [assets/webex.js]
     min-scale: 0.5
@@ -70,24 +70,31 @@ library(webexercises)
 
 ## Introduction
 
-Cette formation vise à introduire les concepts et principes fondamentales pour l'ouverture et publication des *logiciels de recherche*, avec un focus sur la reproductibilité et l'ouverture de ces artefacts.
+Cette formation vise à introduire les concepts et principes fondamentales pour l'ouverture et partage des *logiciels de recherche*, avec un focus sur la reproductibilité et l'ouverture de ces artefacts.
 
-Responsable projet: Constance Delamadelaine
+
+Modules de la formation :
+
+ * [Gestion des codes et logiciels dans la recherche](./code-logiciels.html) (partie 1/3) 
+ * [Développement des logiciels de recherche](./develop.html) (partie 2/3) 
+ * [Ouverture et partage des logiciels de recherche](./publish.html) (partie 3/3) **(ce module) **
 
 ::: aside
 Le matériel est basée partiellement sur le Guide : *Gérer et ouvrir ses codes et logiciels selon les principes FAIR*. Pasche, E. et Delamadeleine, C. HES-SO. 2025 [@Pasche2025]. 
 
-Projet financé par [swissuniversities](https://www.swissuniversities.ch/) et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026
+
+**Licence : ** CC-BY [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) ![](images/ccby.svg){width=80}
+
+**Financement : ** Projet financé par [swissuniversities](https://www.swissuniversities.ch/) et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026
 :::
 
+## Logiciels de recherche : partage et ouverture
 
-## Logiciels de recherche : publication et ouverture
-
-Un logiciel qui est déjà prêt à être utilisé peut être publié, afin qu'il soit disponible pour installation et réutilisation.
+Un logiciel qui est déjà prêt à être utilisé peut être partagé, afin qu'il soit disponible pour installation et réutilisation.
 
 Plusieurs *versions* d'un logiciel peuvent être publiées, ce qui montre la nature *évolutive* du software.
 
-Mais avant de publier, il faut examiner ce qui va être distribué. S'agit-il d'un :
+Mais avant de partager, il faut examiner ce qui va être distribué. S'agit-il d'un :
  * Script ?
  * Notebook ?
  * Bibliothèque (*library*) ?
@@ -392,7 +399,7 @@ pas adaptées ni recommandées pour des codes ou logiciels. Des licences spécif
 :::
 
 
-## Licences
+## Licences {.smaller}
 
 
 :::{.small}
@@ -481,7 +488,7 @@ Le respect des principes **FAIR** se fait en continu, et à l'aide de différent
   * [How FAIR is your software](https://github.com/fair-software/howfairis/) : Outil qui analyse un repository Git et vérifie conformité avec les recommandations [fair-software.eu](http://fair-software.eu/). 
 
 
-## Valorisation du code ou logiciel
+## Valorisation du code ou logiciel {.smaller}
 
 L'ouverture du code ou logiciel est une étape de la valorisation.
 Pour encourager la réutilisation et augmenter l'impact différentes options sont possibles:

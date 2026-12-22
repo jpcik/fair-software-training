@@ -7,13 +7,18 @@ author:
   - name: "Jean-Paul Calbimonte"
     orcid: 0000-0002-0364-6945
     affiliations: 
-      - name: HES-SO University of Applied Sciences and Arts Western Switzerland
+      - name: HES-SO Haute École Spécialisée de Suisse Occidentale
         city: Geneva
         url: https://hes-so.ch
     institute:
-    - name: HES-SO University of Applied Sciences and Arts Western Switzerland
+    - name: HES-SO Haute École Spécialisée de Suisse Occidentale
       city: Geneva
       url: https://hes-so.ch
+  - name: "Constance Delamadeleine"
+    affiliations: 
+      - name: Responsable Open Research Data, HES-SO Haute École Spécialisée de Suisse Occidentale
+        city: Delémont 
+        url: https://hes-so.ch
 license: "CC BY"
 funding: swissuniversities
 abstract: >
@@ -43,7 +48,7 @@ format:
     auto-stretch: false    
     progress: true
     slide-number: true
-    footer: "HES-SO University of Applied Sciences and Arts Western Switzerland"
+    footer: "HES-SO Haute École Spécialisée de Suisse Occidentale"
     css: [assets/webex.css]
     include-after-body: [assets/webex.js]
     min-scale: 0.5
@@ -74,10 +79,20 @@ library(webexercises)
 
 Cette formation vise à introduire les concepts et principes fondamentales pour la gestion et développement des *logiciels de recherche*, avec un focus sur la reproductibilité et l'ouverture de ces artefacts.
 
+Modules de la formation :
+
+ * [Gestion des codes et logiciels dans la recherche](./code-logiciels.html) (partie 1/3) 
+ * [Développement des logiciels de recherche](./develop.html) (partie 2/3) **(ce module) **
+ * [Ouverture et partage des logiciels de recherche](./publish.html) (partie 3/3)
+
 ::: aside
 Le matériel est basée partiellement sur le Guide : *Gérer et ouvrir ses codes et logiciels selon les principes FAIR*. Pasche, E. et Delamadeleine, C. HES-SO. 2025 [@Pasche2025]. 
-:::
 
+
+**Licence : ** CC-BY [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) ![](images/ccby.svg){width=80}
+
+**Financement : ** Projet financé par [swissuniversities](https://www.swissuniversities.ch/) et la HES-SO dans le cadre du programme Open Science II, ligne d’action B5.2, 2026
+:::
 
 ## Réutilisation des logiciels 
 
@@ -322,7 +337,7 @@ Le code est souvent hébergé sur des forges comme [Github](https://github.com),
  * Collaboration : mécanismes intégrés pour le développement en équipe
  * Versioning : gestion intégré des versions de code
  * Automatisation : gestion continue d'intégration et livraison
- * Publication : ouverture facilitée du code 
+ * Partage : ouverture facilitée du code 
  * Gestion projet : intégration de gestion des tâche et issues.
 :::
 :::
