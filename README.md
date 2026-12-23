@@ -6,9 +6,9 @@ Cette formation vise à introduire les concepts et principes fondamentales pour 
 
 Modules de la formation :
 
- * [Gestion des codes et logiciels dans la recherche](./slides/code-logiciels.html) (partie 1/3) 
- * [Développement des logiciels de recherche](./slides/develop.html) (partie 2/3)
- * [Ouverture et partage des logiciels de recherche](./slides/publish.html) (partie 3/3)
+ * [Gestion des codes et logiciels dans la recherche](https://jpcik.github.io/fair-software-training/fair-software/slides/code-logiciels.html) (partie 1/3) 
+ * [Développement des logiciels de recherche](https://jpcik.github.io/fair-software-training/fair-software/slides/develop.html) (partie 2/3)
+ * [Ouverture et partage des logiciels de recherche](https://jpcik.github.io/fair-software-training/fair-software/slides/publish.html) (partie 3/3)
 
 
 ## Créateurs
